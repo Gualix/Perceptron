@@ -25,11 +25,11 @@
 
 ## Siguiente Bloque — Hacia `v0.1 — The First Signal` (`PER-021` – `PER-028`)
 
-- [ ] **PER-021 · STEAM** — Construir UI World-Space interactiva del primer desafío de **Nimbo** (selección y evaluación de cristales naranjas en terminal)
-- [ ] **PER-022 · Quest** — Implementar cadena narrativa completa del Acto I en `AldeaBrisa` (despertar → Dra. Luma → rescatar a Nimbo → reparar terminal → activar portal a `PlazaDeLaCiencia`)
-- [ ] **PER-023 · UI** — Implementar Menú de Agentes (`Botón X`) e Inventario (`Botón Y`) en World-Space
-- [ ] **PER-024 · Agents** — Implementar habilidad contextual de **Nimbo** con `Gatillo Derecho` (escaneo de datos/cristales en el diorama)
-- [ ] **PER-025 · World** — Crear 2 interiores visitables en `AldeaBrisa` (Casa de Mito + Laboratorio de Dra. Luma)
-- [ ] **PER-026 · World** — Construir ventana `Perceptron — Island Builder` sobre `IslandConfigSO`
+- [x] **PER-021 · STEAM** — Construir UI World-Space interactiva del primer desafío de **Nimbo** (selección y evaluación de cristales naranjas en terminal)
+- [x] **PER-022 · Quest** — Implementar cadena narrativa completa del Acto I en `AldeaBrisa` (despertar → Dra. Luma → rescatar a Nimbo → reparar terminal → activar portal a `PlazaDeLaCiencia`)
+- [x] **PER-023 · UI** — Implementar Menú de Agentes (`Botón X`) e Inventario (`Botón Y`) en World-Space
+- [x] **PER-024 · Agents** — Implementar habilidad contextual de **Nimbo** con `Gatillo Derecho` (escaneo de datos/cristales en el diorama)
+- [x] **PER-025 · World** — Crear 2 interiores visitables en `AldeaBrisa` (Casa de Mito + Laboratorio de Dra. Luma)
+- [x] **PER-026 · World** — Construir ventana `Perceptron — Island Builder` sobre `IslandConfigSO`
 - [ ] **PER-027 · XR** — Probar y calibrar escala aparente tipo *Moss VR* (`1.5–3.0 m`) vs escala actual en Meta Quest 2
 - [ ] **PER-028 · QA** — Perfilado de rendimiento (72 FPS estables en Quest 2) y prueba completa de 15–20 min de `v0.1`

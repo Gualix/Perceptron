@@ -175,4 +175,58 @@ namespace Perceptron.Core.Agents
             }
         }
     }
+
+    public readonly struct AgentCatalogEntry
+    {
+        public readonly AgentId Id;
+        public readonly string Name;
+        public readonly string SpecialtySpanish;
+        public readonly string SkillSpanish;
+        public readonly string HexColor;
+
+        public AgentCatalogEntry(AgentId id, string name, string specialtySpanish, string skillSpanish, string hexColor)
+        {
+            Id = id;
+            Name = name;
+            SpecialtySpanish = specialtySpanish;
+            SkillSpanish = skillSpanish;
+            HexColor = hexColor;
+        }
+    }
+
+    /// <summary>
+    /// Canonical pure-C# metadata for all 8 Synthetic Agents from Docs/AGENT_DESIGN.md.
+    /// </summary>
+    public static class AgentCatalog
+    {
+        private static readonly AgentCatalogEntry[] Entries =
+        {
+            new AgentCatalogEntry(AgentId.Nimbo,  "Nimbo",  "Datos y procesamiento",      "Escaneo de Datos",     "#F28430"),
+            new AgentCatalogEntry(AgentId.Vector, "Vector", "Física y movimiento",        "Impulso Vectorial",    "#3B82F6"),
+            new AgentCatalogEntry(AgentId.Lumo,   "Lumo",   "Energía y electricidad",     "Pulso Energético",     "#FACC15"),
+            new AgentCatalogEntry(AgentId.Prisma, "Prisma", "Matemáticas y optimización", "Ruta Óptima",          "#A855F7"),
+            new AgentCatalogEntry(AgentId.Crono,  "Crono",  "Tiempo y predicción",        "Eco Temporal",         "#F97352"),
+            new AgentCatalogEntry(AgentId.Fluxa,  "Fluxa",  "Fluidos y adaptación",       "Corriente Adaptativa", "#22D3EE"),
+            new AgentCatalogEntry(AgentId.Pixel,  "Pixel",  "Visión artificial",          "Lente Analítico",      "#EC4899"),
+            new AgentCatalogEntry(AgentId.Nodo,   "Nodo",   "Programación y lógica",      "Secuencia Lógica",     "#65C43E")
+        };
+
+        public static IReadOnlyList<AgentCatalogEntry> All => Entries;
+
+        public static AgentCatalogEntry GetInfo(AgentId id)
+        {
+            int idx = (int)id;
+            return (idx >= 0 && idx < Entries.Length) ? Entries[idx] : Entries[0];
+        }
+
+        public static string GetStageSpanish(AgentStage stage)
+        {
+            switch (stage)
+            {
+                case AgentStage.Master: return "Maestro";
+                case AgentStage.Specialist: return "Especialista";
+                default: return "Núcleo";
+            }
+        }
+    }
 }

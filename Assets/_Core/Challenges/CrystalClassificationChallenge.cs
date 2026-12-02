@@ -128,4 +128,159 @@ namespace Perceptron.Core.Challenges
                 $"Buen criterio, pero faltan {missed} cristal(es) válidos para completar el conjunto de datos.");
         }
     }
+
+    /// <summary>
+    /// Focus-navigable session controller (Stick Izq. + A / B) for the 6-crystal classification panel.
+    /// Slots 0..5 = Crystal samples; Slot 6 = Evaluar Conjunto; Slot 7 = Limpiar Selección.
+    /// </summary>
+    public sealed class CrystalChallengeSession
+    {
+        public const int EvaluateActionSlot = 6;
+        public const int ClearActionSlot = 7;
+        public const int TotalFocusableSlots = 8;
+
+        private readonly CrystalClassificationChallenge _challenge;
+        private readonly bool[] _selected;
+        private readonly List<int> _selectedIndicesBuffer = new List<int>(6);
+
+        public CrystalClassificationChallenge Challenge => _challenge;
+        public int CursorSlot { get; private set; }
+        public int AttemptsCount { get; private set; }
+        public bool HasEvaluated { get; private set; }
+        public ChallengeEvaluationResult LastResult { get; private set; }
+
+        public CrystalChallengeSession(CrystalClassificationChallenge challenge)
+        {
+            _challenge = challenge ?? throw new ArgumentNullException(nameof(challenge));
+            _selected = new bool[_challenge.Samples.Count];
+            CursorSlot = 0;
+        }
+
+        public bool IsCrystalSlotSelected(int slotIndex)
+        {
+            return slotIndex >= 0 && slotIndex < _selected.Length && _selected[slotIndex];
+        }
+
+        public int SelectedCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < _selected.Length; i++)
+                {
+                    if (_selected[i]) count++;
+                }
+                return count;
+            }
+        }
+
+        public void ResetForOpen()
+        {
+            CursorSlot = 0;
+            HasEvaluated = false;
+            ClearSelection();
+        }
+
+        public void ClearSelection()
+        {
+            for (int i = 0; i < _selected.Length; i++) _selected[i] = false;
+        }
+
+        public void MoveCursor(int deltaX, int deltaY)
+        {
+            int crystalCount = _selected.Length;
+            if (deltaY != 0)
+            {
+                if (CursorSlot < crystalCount && deltaY < 0)
+                {
+                    CursorSlot = CursorSlot < (crystalCount / 2) ? EvaluateActionSlot : ClearActionSlot;
+                    return;
+                }
+                if (CursorSlot >= crystalCount && deltaY > 0)
+                {
+                    CursorSlot = CursorSlot == EvaluateActionSlot ? 1 : 4;
+                    if (CursorSlot >= crystalCount) CursorSlot = crystalCount - 1;
+                    return;
+                }
+            }
+
+            if (deltaX != 0)
+            {
+                if (CursorSlot < crystalCount)
+                {
+                    CursorSlot = (CursorSlot + deltaX + crystalCount) % crystalCount;
+                }
+                else
+                {
+                    CursorSlot = CursorSlot == EvaluateActionSlot ? ClearActionSlot : EvaluateActionSlot;
+                }
+            }
+        }
+
+        public bool ToggleCrystalSlot(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= _selected.Length) return false;
+            _selected[slotIndex] = !_selected[slotIndex];
+            return _selected[slotIndex];
+        }
+
+        public ChallengeEvaluationResult SubmitAndApplyRewards(
+            Perceptron.Core.State.StoryFlagStore flags,
+            Perceptron.Core.State.InventoryStore inventory,
+            Perceptron.Core.Agents.AgentCollection agents,
+            Perceptron.Core.Agents.AgentId targetAgent,
+            string completionFlagId,
+            int affinityRewardOverride,
+            int xpReward,
+            out bool firstTimeCompleted,
+            out bool agentEvolved)
+        {
+            firstTimeCompleted = false;
+            agentEvolved = false;
+
+            _selectedIndicesBuffer.Clear();
+            for (int i = 0; i < _selected.Length; i++)
+            {
+                if (_selected[i]) _selectedIndicesBuffer.Add(_challenge.Samples[i].Index);
+            }
+
+            AttemptsCount++;
+            ChallengeEvaluationResult res = _challenge.Evaluate(_selectedIndicesBuffer);
+            LastResult = res;
+            HasEvaluated = true;
+
+            if (!res.Passed)
+            {
+                return res;
+            }
+
+            bool alreadyDone = flags != null && !string.IsNullOrWhiteSpace(completionFlagId) && flags.HasFlag(completionFlagId);
+            if (!alreadyDone)
+            {
+                firstTimeCompleted = true;
+                if (flags != null && !string.IsNullOrWhiteSpace(completionFlagId))
+                {
+                    flags.SetFlag(completionFlagId);
+                }
+
+                if (agents != null)
+                {
+                    Perceptron.Core.Agents.AgentInstance inst = agents.Get(targetAgent);
+                    if (inst != null && inst.IsAcquired)
+                    {
+                        int aff = affinityRewardOverride > 0 ? affinityRewardOverride : res.AffinityReward;
+                        agentEvolved = inst.AddProgress(aff, xpReward);
+                    }
+                }
+
+                if (inventory != null)
+                {
+                    inventory.AddItem("cristal_naranja", res.TruePositives);
+                    inventory.AddItem("cert_datos_basico", 1);
+                }
+            }
+
+            return res;
+        }
+    }
 }

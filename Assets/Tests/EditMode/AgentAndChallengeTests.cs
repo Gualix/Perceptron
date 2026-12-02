@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using Perceptron.Core.Agents;
 using Perceptron.Core.Challenges;
+using Perceptron.Core.Quests;
+using Perceptron.Core.State;
 
 namespace Perceptron.Tests.EditMode
 {
@@ -54,6 +56,96 @@ namespace Perceptron.Tests.EditMode
             ChallengeEvaluationResult incomplete = ch.Evaluate(new[] { 1, 3, 5 });
             Assert.IsFalse(incomplete.Passed);
             Assert.AreEqual(1, incomplete.MissedTargets);
+        }
+
+        [Test]
+        public void CrystalChallengeSession_NavigatesFocus_AndGrantsIdempotentRewards()
+        {
+            var session = new CrystalChallengeSession(CrystalClassificationChallenge.CreateDefaultNimboChallenge());
+            var flags = new StoryFlagStore();
+            var inv = new InventoryStore();
+            var agents = new AgentCollection();
+            agents.AcquireAgent(AgentId.Nimbo, setAsFollower: true);
+
+            // Slots 0, 2, 4, 5 correspond to sample indices 1, 3, 5, 6 (Orange)
+            Assert.AreEqual(0, session.CursorSlot);
+            session.ToggleCrystalSlot(session.CursorSlot); // Slot 0 (#1)
+            session.MoveCursor(1, 0); // Slot 1 (#2 Blue)
+            session.MoveCursor(1, 0); // Slot 2 (#3 Orange)
+            session.ToggleCrystalSlot(session.CursorSlot);
+            session.MoveCursor(2, 0); // Slot 4 (#5 Orange)
+            session.ToggleCrystalSlot(session.CursorSlot);
+            session.MoveCursor(1, 0); // Slot 5 (#6 Orange)
+            session.ToggleCrystalSlot(session.CursorSlot);
+            Assert.AreEqual(4, session.SelectedCount);
+
+            // Move down to action row -> Clear (slot 7), then left -> Evaluate (slot 6)
+            session.MoveCursor(0, -1);
+            Assert.AreEqual(CrystalChallengeSession.ClearActionSlot, session.CursorSlot);
+            session.MoveCursor(-1, 0);
+            Assert.AreEqual(CrystalChallengeSession.EvaluateActionSlot, session.CursorSlot);
+
+            ChallengeEvaluationResult first = session.SubmitAndApplyRewards(
+                flags, inv, agents, AgentId.Nimbo, ActOneFlags.TerminalRestored, 40, 25, out bool firstTime, out _);
+
+            Assert.IsTrue(first.Passed);
+            Assert.IsTrue(firstTime);
+            Assert.IsTrue(flags.HasFlag(ActOneFlags.TerminalRestored));
+            Assert.AreEqual(40, agents.Get(AgentId.Nimbo).Affinity);
+            Assert.AreEqual(25, agents.Get(AgentId.Nimbo).Experience);
+            Assert.AreEqual(4, inv.GetQuantity("cristal_naranja"));
+            Assert.AreEqual(1, inv.GetQuantity("cert_datos_basico"));
+
+            // Second submission (practice replay) must NOT duplicate affinity or items
+            ChallengeEvaluationResult replay = session.SubmitAndApplyRewards(
+                flags, inv, agents, AgentId.Nimbo, ActOneFlags.TerminalRestored, 40, 25, out bool secondFirstTime, out _);
+
+            Assert.IsTrue(replay.Passed);
+            Assert.IsFalse(secondFirstTime);
+            Assert.AreEqual(40, agents.Get(AgentId.Nimbo).Affinity);
+            Assert.AreEqual(4, inv.GetQuantity("cristal_naranja"));
+        }
+
+        [Test]
+        public void ActOneQuestEvaluator_AdvancesCleanly_AndHandlesOutOfOrderNimboRescue()
+        {
+            var flags = new StoryFlagStore();
+            var agents = new AgentCollection();
+
+            Assert.AreEqual(ActOneStep.CheckBrokenTerminal, ActOneQuestEvaluator.EvaluateStep(flags, agents));
+            Assert.IsFalse(ActOneQuestEvaluator.IsAldeaPortalUnlocked(flags));
+
+            flags.SetFlag(ActOneFlags.CheckedBrokenTerminal);
+            Assert.AreEqual(ActOneStep.ConsultDraLuma, ActOneQuestEvaluator.EvaluateStep(flags, agents));
+
+            flags.SetFlag(ActOneFlags.TalkedToLuma);
+            Assert.AreEqual(ActOneStep.RescueNimbo, ActOneQuestEvaluator.EvaluateStep(flags, agents));
+
+            agents.AcquireAgent(AgentId.Nimbo, setAsFollower: true);
+            Assert.AreEqual(ActOneStep.RestoreAldeaTerminal, ActOneQuestEvaluator.EvaluateStep(flags, agents));
+
+            flags.SetFlag(ActOneFlags.TerminalRestored);
+            Assert.IsTrue(ActOneQuestEvaluator.IsAldeaPortalUnlocked(flags));
+            Assert.AreEqual(ActOneStep.TravelToPlazaObservatory, ActOneQuestEvaluator.EvaluateStep(flags, agents));
+
+            flags.SetFlag(ActOneFlags.ObservatoryInspected);
+            Assert.AreEqual(ActOneStep.Completed, ActOneQuestEvaluator.EvaluateStep(flags, agents));
+
+            // Out-of-order test: fresh player rescues Nimbo immediately without talking to Luma
+            var outOfOrderFlags = new StoryFlagStore();
+            var outOfOrderAgents = new AgentCollection();
+            outOfOrderAgents.AcquireAgent(AgentId.Nimbo);
+            Assert.AreEqual(ActOneStep.RestoreAldeaTerminal, ActOneQuestEvaluator.EvaluateStep(outOfOrderFlags, outOfOrderAgents));
+        }
+
+        [Test]
+        public void AgentCatalog_AndInventoryCatalog_ExposeCompleteSpanishMetadata()
+        {
+            Assert.AreEqual(8, AgentCatalog.All.Count);
+            Assert.AreEqual("Nimbo", AgentCatalog.GetInfo(AgentId.Nimbo).Name);
+            Assert.AreEqual("Nodo", AgentCatalog.GetInfo(AgentId.Nodo).Name);
+            Assert.AreEqual("Especialista", AgentCatalog.GetStageSpanish(AgentStage.Specialist));
+            Assert.AreEqual("Cristal de Datos Naranja", InventoryCatalog.Describe("cristal_naranja").DisplayNameSpanish);
         }
     }
 }

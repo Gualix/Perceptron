@@ -60,13 +60,28 @@ namespace Perceptron.Gameplay.Agents
         {
             if (followTarget == null || _session == null) return;
             AgentInstance inst = _session.Agents.Get(agentId);
-            if (inst == null || inst.LifecycleState != AgentLifecycleState.Following) return;
+            if (inst == null ||
+                (inst.LifecycleState != AgentLifecycleState.Following &&
+                 inst.LifecycleState != AgentLifecycleState.SkillActive))
+            {
+                return;
+            }
+
+            bool scanning = inst.LifecycleState == AgentLifecycleState.SkillActive;
+            float bobFreq = scanning ? 8.5f : 3.2f;
+            float bobAmp = scanning ? 0.22f : 0.12f;
 
             Vector3 desired = followTarget.position - (followTarget.forward * followDistance);
-            desired.y = followTarget.position.y + hoverHeight + Mathf.Sin(Time.time * 3.2f) * 0.12f;
+            desired.y = followTarget.position.y + hoverHeight + Mathf.Sin(Time.time * bobFreq) * bobAmp;
 
             float t = 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
             transform.position = Vector3.Lerp(transform.position, desired, t);
+
+            if (scanning)
+            {
+                transform.Rotate(0f, 260f * Time.deltaTime, 0f, Space.World);
+                return;
+            }
 
             Vector3 look = followTarget.position - transform.position;
             look.y = 0f;

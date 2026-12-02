@@ -13,6 +13,8 @@ namespace Perceptron.Gameplay.Interaction
         [SerializeField] private string setFlagOnInteract;
         [SerializeField] private string conditionalFlagId;
         [SerializeField] private string[] conditionalPages;
+        [SerializeField] private string oneTimeRewardItemId;
+        [SerializeField] private int oneTimeRewardQuantity = 1;
 
         public void Configure(
             string title,
@@ -22,7 +24,9 @@ namespace Perceptron.Gameplay.Interaction
             string requiredFlag = null,
             string[] altPages = null,
             float radius = 2.8f,
-            float promptHeight = 2.4f)
+            float promptHeight = 2.4f,
+            string rewardItemId = null,
+            int rewardQty = 1)
         {
             speakerTitle = title;
             interactionLabel = promptText;
@@ -32,6 +36,8 @@ namespace Perceptron.Gameplay.Interaction
             conditionalPages = altPages;
             interactRadius = radius;
             promptHeightOffset = promptHeight;
+            oneTimeRewardItemId = rewardItemId;
+            oneTimeRewardQuantity = rewardQty;
         }
 
         public override void Interact(PlayerContext player)
@@ -47,7 +53,11 @@ namespace Perceptron.Gameplay.Interaction
 
             if (player?.Session != null && !string.IsNullOrWhiteSpace(setFlagOnInteract))
             {
-                player.Session.Flags.SetFlag(setFlagOnInteract);
+                bool wasNewFlag = player.Session.Flags.SetFlag(setFlagOnInteract);
+                if (wasNewFlag && !string.IsNullOrWhiteSpace(oneTimeRewardItemId) && oneTimeRewardQuantity > 0)
+                {
+                    player.Session.Inventory.AddItem(oneTimeRewardItemId, oneTimeRewardQuantity);
+                }
                 player.Session.NotifyChanged();
             }
 

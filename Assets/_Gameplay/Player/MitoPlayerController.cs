@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
-using Perceptron.Core.Agents;
+using Perceptron.Data.Challenges;
+using Perceptron.Gameplay.Agents;
 using Perceptron.Gameplay.Interaction;
 using Perceptron.Gameplay.Session;
 using Perceptron.Gameplay.UI;
@@ -42,6 +44,10 @@ namespace Perceptron.Gameplay.Player
         private PerceptronGameSession _session;
         private AdditiveIslandLoader _islandLoader;
         private WorldSpaceDialoguePanel _dialoguePanel;
+        private WorldSpaceCrystalChallengePanel _crystalChallengePanel;
+        private WorldSpaceAgentsMenuPanel _agentsMenuPanel;
+        private WorldSpaceInventoryPanel _inventoryPanel;
+        private AgentSkillController _agentSkillController;
         private PlayerContext _playerContext;
 
         private Canvas _promptCanvas;
@@ -72,6 +78,10 @@ namespace Perceptron.Gameplay.Player
         private void Awake()
         {
             _dialoguePanel = gameObject.AddComponent<WorldSpaceDialoguePanel>();
+            _crystalChallengePanel = gameObject.AddComponent<WorldSpaceCrystalChallengePanel>();
+            _agentsMenuPanel = gameObject.AddComponent<WorldSpaceAgentsMenuPanel>();
+            _inventoryPanel = gameObject.AddComponent<WorldSpaceInventoryPanel>();
+            _agentSkillController = gameObject.AddComponent<AgentSkillController>();
             BuildPromptBadge();
         }
 
@@ -85,11 +95,14 @@ namespace Perceptron.Gameplay.Player
                 mitoAnimator = mitoAvatarTransform.GetComponentInChildren<Animator>();
             }
 
+            _agentSkillController.Initialize(mitoAvatarTransform, _session);
+
             _playerContext = new PlayerContext(
                 mitoAvatarTransform,
                 _session,
                 ShowDialogue,
-                RequestIslandTravel);
+                RequestIslandTravel,
+                OpenCrystalChallenge);
 
             CacheSceneInteractables();
             ApplyInitialSpawn();
@@ -110,6 +123,39 @@ namespace Perceptron.Gameplay.Player
                 _zoomInitialized = true;
             }
 
+            if (_crystalChallengePanel != null && _crystalChallengePanel.IsOpen)
+            {
+                SetPromptVisible(false);
+                _crystalChallengePanel.HandleInput(
+                    _input.MoveAxis,
+                    _input.InteractPressedThisFrame,
+                    _input.CancelPressedThisFrame,
+                    Time.deltaTime);
+                return;
+            }
+
+            if (_agentsMenuPanel != null && _agentsMenuPanel.IsOpen)
+            {
+                SetPromptVisible(false);
+                _agentsMenuPanel.HandleInput(
+                    _input.MoveAxis,
+                    _input.InteractPressedThisFrame,
+                    _input.CancelPressedThisFrame || _input.AgentsMenuPressedThisFrame,
+                    Time.deltaTime);
+                return;
+            }
+
+            if (_inventoryPanel != null && _inventoryPanel.IsOpen)
+            {
+                SetPromptVisible(false);
+                _inventoryPanel.HandleInput(
+                    _input.MoveAxis,
+                    _input.InteractPressedThisFrame,
+                    _input.CancelPressedThisFrame || _input.InventoryPressedThisFrame,
+                    Time.deltaTime);
+                return;
+            }
+
             if (_dialoguePanel != null && _dialoguePanel.IsOpen)
             {
                 SetPromptVisible(false);
@@ -120,7 +166,21 @@ namespace Perceptron.Gameplay.Player
 
             if (_input.AgentsMenuPressedThisFrame)
             {
-                ShowAgentsStatusSummary();
+                StopMitoWalkAnim();
+                _agentsMenuPanel?.Open(_session);
+                return;
+            }
+
+            if (_input.InventoryPressedThisFrame)
+            {
+                StopMitoWalkAnim();
+                _inventoryPanel?.Open(_session, SaveCurrentProgressSilent);
+                return;
+            }
+
+            if (_input.AgentSkillPressedThisFrame && _agentSkillController != null)
+            {
+                _agentSkillController.TryTriggerActiveSkill(ShowDialogue);
                 return;
             }
 
@@ -362,10 +422,21 @@ namespace Perceptron.Gameplay.Player
             }
         }
 
-        private void ShowDialogue(string speaker, string[] pages)
+        private void StopMitoWalkAnim()
         {
             if (mitoAnimator != null) mitoAnimator.SetFloat("Speed", 0f);
+        }
+
+        private void ShowDialogue(string speaker, string[] pages)
+        {
+            StopMitoWalkAnim();
             _dialoguePanel?.Open(speaker, pages);
+        }
+
+        private void OpenCrystalChallenge(ChallengeDefinitionSO def, Action onSolved)
+        {
+            StopMitoWalkAnim();
+            _crystalChallengePanel?.Open(def, _session, onSolved);
         }
 
         private void RequestIslandTravel(string sceneName, string assetPath, string spawnId)
@@ -377,26 +448,17 @@ namespace Perceptron.Gameplay.Player
             _islandLoader?.TravelToIsland(sceneName, assetPath, spawnId);
         }
 
-        private void ShowAgentsStatusSummary()
-        {
-            AgentInstance follower = _session?.Agents.GetActiveFollower();
-            int total = _session != null ? _session.Agents.AcquiredCount : 0;
-            string followerInfo = follower != null
-                ? $"Compañero activo: {follower.Id} (Etapa: {follower.Stage} · Afinidad: {follower.Affinity})"
-                : "Aún no tienes un Agente acompañándote. ¡Viaja a Aldea Brisa para encontrar a Nimbo!";
-            ShowDialogue("AGENTES SINTÉTICOS", new[]
-            {
-                $"Agentes adquiridos: {total}/8",
-                followerInfo
-            });
-        }
-
-        private void SaveCurrentProgressAndNotify()
+        private bool SaveCurrentProgressSilent()
         {
             Vector3 localPos = (mitoAvatarTransform != null && dioramaWorldRoot != null)
                 ? dioramaWorldRoot.InverseTransformPoint(mitoAvatarTransform.position)
                 : Vector3.zero;
-            bool ok = _session != null && _session.SaveToDisk(gameObject.scene.name, localPos);
+            return _session != null && _session.SaveToDisk(gameObject.scene.name, localPos);
+        }
+
+        private void SaveCurrentProgressAndNotify()
+        {
+            bool ok = SaveCurrentProgressSilent();
             string zone = walkableBounds != null ? walkableBounds.IslandDisplayName : gameObject.scene.name;
             ShowDialogue("GUARDADO LOCAL", new[]
             {

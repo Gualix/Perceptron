@@ -13,7 +13,7 @@ namespace Perceptron.Core.Persistence
         public const int CurrentFormatVersion = 1;
 
         public int FormatVersion = CurrentFormatVersion;
-        public string ActiveIslandScene = "PlazaDeLaCiencia";
+        public string ActiveIslandScene = "AldeaBrisa";
         public float PlayerX;
         public float PlayerY;
         public float PlayerZ;
@@ -222,7 +222,7 @@ namespace Perceptron.Core.Persistence
         {
             var snap = new PerceptronSaveSnapshot
             {
-                ActiveIslandScene = string.IsNullOrWhiteSpace(activeScene) ? "PlazaDeLaCiencia" : activeScene,
+                ActiveIslandScene = string.IsNullOrWhiteSpace(activeScene) ? "AldeaBrisa" : activeScene,
                 PlayerX = x, PlayerY = y, PlayerZ = z
             };
             if (flags != null) snap.StoryFlags.AddRange(flags.ExportFlags());

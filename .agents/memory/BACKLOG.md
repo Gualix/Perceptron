@@ -1,12 +1,16 @@
 # Memoria Corta — Backlog Activo (PERCEPTRON)
 
-## Completados (`PER-001` – `PER-020`)
-* Proyecto limpio `Perceptron`, 8 documentos en `Docs/`, workflows `.agents/`, `.asmdef` aislados, `IInteractable`, `AgentDefinitionSO` + `Nimbo`, `CrystalClassificationChallenge` en `_Core`, `SaveSystem` JSON con `.bak`, `PlazaDeLaCiencia.unity` ↔ `AldeaBrisa.unity`, NUnit y despliegue Quest 2.
+## Completados (`PER-001` – `PER-026`)
+* **Base VR y Mundo (`PER-001`–`PER-020`):** Arquitectura limpia `.asmdef`, URP + OpenXR + Meta XR SDK, `MitoPlayerController`, `IslandWalkableBounds`, portales aditivos, `SaveSystem` JSON con `.bak`, `AldeaBrisa` y `PlazaDeLaCiencia`.
+* **Core Jugable `v0.1` (`PER-021`–`PER-026`):**
+  * `PER-021`: `WorldSpaceCrystalChallengePanel` (foco `Stick Izq. + A/B`) + `SteamTerminalInteractable` + `CrystalChallengeSession`.
+  * `PER-022`: `ActOneQuestEvaluator`, diálogos reactivos (`ActOneNpcDialogueInteractable`), portal norte condicional y arranque en `AldeaBrisa` (`Index 0`).
+  * `PER-023`: `WorldSpaceAgentsMenuPanel` (`X`) + `WorldSpaceInventoryPanel` (`Y`) con objetivo actual y guardado rápido.
+  * `PER-024`: `AgentSkillController` (`Gatillo Der.` / `F`) + `ScannableDataNode` (pulso naranja cero GC).
+  * `PER-025`: Escenas independientes `Interior_CasaMito.unity` e `Interior_LabLuma.unity` con retorno por `SpawnPointMarker`.
+  * `PER-026`: Ventana `Perceptron — Island Builder` (`PerceptronIslandBuilderWindow`) sobre `IslandConfigSO`.
+* **Estado de pruebas:** `14/14` NUnit EditMode en verde.
 
-## Siguientes Prioridades (`v0.1 — The First Signal`)
-1. **PER-021 · STEAM:** Panel World-Space interactivo para clasificar cristales naranjas con **Nimbo**.
-2. **PER-022 · Quest:** Secuencia narrativa del Acto I en `AldeaBrisa` (terminal apagada → Dra. Luma → estabilizar a Nimbo → activar portal).
-3. **PER-023 · UI:** Menú de Agentes (`X`) e Inventario (`Y`).
-4. **PER-024 · Agents:** Habilidad contextual de Nimbo con Gatillo Derecho.
-5. **PER-025 · World:** 2 interiores visitables (`Casa de Mito` + `Lab Dra. Luma`).
-6. **PER-026 · World:** Herramienta `Island Builder` sobre `IslandConfigSO`.
+## Siguientes Prioridades (Cierre `v0.1`)
+1. **PER-027 · XR:** Calibrar escala aparente *Moss VR* (`1.5–3.0 m`) en Meta Quest 2.
+2. **PER-028 · QA:** Perfilado a 72 FPS estables en Meta Quest 2 y playthrough completo de 15–20 min.

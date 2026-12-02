@@ -25,5 +25,9 @@
 * **Motivo:** Minimiza riesgo de retrabajo y demuestra el valor real del juego en visor desde las primeras semanas.
 
 ## ADR-007 · Build Index 0 Siempre es una Isla Jugable
-* **Decisión:** `Persistent_Core.unity` nunca ocupa `Build Index 0`; se carga automáticamente de forma aditiva mediante `PersistentCoreBootstrap`.
-* **Motivo:** Garantiza que Android/Quest 2 arranque siempre directamente dentro de una isla con iluminación, skybox y diorama activos.
+* **Decisión:** `Persistent_Core.unity` nunca ocupa `Build Index 0`; se carga automáticamente de forma aditiva mediante `PersistentCoreBootstrap`. Para `v0.1`, `AldeaBrisa.unity` ocupa `Build Index 0` para iniciar directamente en el Acto I (*The First Signal*).
+* **Motivo:** Garantiza que Android/Quest 2 arranque siempre directamente dentro de la isla inicial de Mito con iluminación, skybox y diorama activos.
+
+## ADR-008 · UI World-Space por Foco (`Stick Izq. + A / B`) e Interiores Aditivos
+* **Decisión:** Todos los paneles World-Space (Desafío STEAM de Cristales, Menú de Agentes `X`, Inventario `Y` y Diálogos) se operan por foco con `Stick Izquierdo + A / B`, sin puntero láser obligatorio. Los interiores (`Interior_CasaMito`, `Interior_LabLuma`) son escenas independientes cargadas aditivamente con `useSolidBackdrop = true` y retorno exacto por `SpawnPointMarker`.
+* **Motivo:** Paridad 100% entre Meta Quest Touch y teclado de escritorio, cero fatiga de brazo en sesiones de 20 minutos y arquitectura escalable para futuros edificios.

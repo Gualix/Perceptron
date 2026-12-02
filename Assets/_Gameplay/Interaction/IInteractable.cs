@@ -1,4 +1,5 @@
 using System;
+using Perceptron.Data.Challenges;
 using Perceptron.Gameplay.Session;
 using UnityEngine;
 
@@ -10,17 +11,20 @@ namespace Perceptron.Gameplay.Interaction
         public PerceptronGameSession Session { get; }
         public Action<string, string[]> ShowDialogue { get; }
         public Action<string, string, string> RequestIslandTravel { get; }
+        public Action<ChallengeDefinitionSO, Action> OpenCrystalChallenge { get; }
 
         public PlayerContext(
             Transform playerTransform,
             PerceptronGameSession session,
             Action<string, string[]> showDialogue,
-            Action<string, string, string> requestIslandTravel)
+            Action<string, string, string> requestIslandTravel,
+            Action<ChallengeDefinitionSO, Action> openCrystalChallenge = null)
         {
             PlayerTransform = playerTransform;
             Session = session;
             ShowDialogue = showDialogue;
             RequestIslandTravel = requestIslandTravel;
+            OpenCrystalChallenge = openCrystalChallenge;
         }
     }
 

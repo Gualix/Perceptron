@@ -27,6 +27,7 @@ namespace Perceptron.Gameplay.Interaction
         [SerializeField] private Renderer portalEnergyRenderer;
         [SerializeField] private Material unlockedEnergyMaterial;
         [SerializeField] private Material lockedEnergyMaterial;
+        [SerializeField] private GameObject[] activeWhenUnlockedObjects;
 
         private PerceptronGameSession _session;
 
@@ -45,7 +46,8 @@ namespace Perceptron.Gameplay.Interaction
             Renderer energyRenderer = null,
             Material activeMat = null,
             Material inactiveMat = null,
-            string flagOnEnter = null)
+            string flagOnEnter = null,
+            GameObject[] unlockedObjects = null)
         {
             interactionLabel = promptText;
             targetSceneName = sceneName;
@@ -58,6 +60,7 @@ namespace Perceptron.Gameplay.Interaction
             unlockedEnergyMaterial = activeMat;
             lockedEnergyMaterial = inactiveMat;
             setFlagOnTravel = flagOnEnter;
+            activeWhenUnlockedObjects = unlockedObjects;
         }
 
         private void Start()
@@ -104,10 +107,22 @@ namespace Perceptron.Gameplay.Interaction
 
         public void RefreshPortalVisuals()
         {
-            if (portalEnergyRenderer == null) return;
             bool unlocked = IsUnlocked(_session);
-            Material mat = unlocked ? unlockedEnergyMaterial : lockedEnergyMaterial;
-            if (mat != null) portalEnergyRenderer.sharedMaterial = mat;
+            if (portalEnergyRenderer != null)
+            {
+                Material mat = unlocked ? unlockedEnergyMaterial : lockedEnergyMaterial;
+                if (mat != null) portalEnergyRenderer.sharedMaterial = mat;
+            }
+            if (activeWhenUnlockedObjects != null)
+            {
+                for (int i = 0; i < activeWhenUnlockedObjects.Length; i++)
+                {
+                    if (activeWhenUnlockedObjects[i] != null)
+                    {
+                        activeWhenUnlockedObjects[i].SetActive(unlocked);
+                    }
+                }
+            }
         }
     }
 }

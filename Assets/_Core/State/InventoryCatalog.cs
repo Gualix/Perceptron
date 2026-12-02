@@ -44,7 +44,19 @@ namespace Perceptron.Core.State
                 ["muestra_luma"] = new ItemCatalogEntry(
                     "muestra_luma",
                     "Registro de Calibración de Luma",
-                    "Conjunto de referencia guardado en el Laboratorio de la Dra. Luma.")
+                    "Conjunto de referencia guardado en el Laboratorio de la Dra. Luma."),
+                ["mapa_estelar"] = new ItemCatalogEntry(
+                    "mapa_estelar",
+                    "Carta Estelar del Archipiélago",
+                    "Mapa astronómico de las 8 regiones consultado en el Observatorio de Datos."),
+                ["plano_engranes"] = new ItemCatalogEntry(
+                    "plano_engranes",
+                    "Plano de Engranajes Sintéticos",
+                    "Esquema técnico de evolución de Agentes obtenido en el Taller de Ingeniería."),
+                ["semilla_biodatos"] = new ItemCatalogEntry(
+                    "semilla_biodatos",
+                    "Semilla de Biodatos Diversos",
+                    "Muestra botánica-cristalina recolectada en el Laboratorio-Invernadero.")
             };
 
         public static ItemCatalogEntry Describe(string itemId)

@@ -23,12 +23,15 @@ namespace Perceptron.Tests.EditMode
         {
             Assert.AreEqual("Perceptron", PlayerSettings.productName);
             Assert.AreEqual("com.perceptron.vr", PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android));
-            Assert.GreaterOrEqual(EditorBuildSettings.scenes.Length, 5);
+            Assert.GreaterOrEqual(EditorBuildSettings.scenes.Length, 8);
             Assert.AreEqual(PerceptronBootstrapSetupTool.AldeaScenePath, EditorBuildSettings.scenes[0].path, "Index 0 MUST be playable AldeaBrisa for Act I.");
             Assert.AreEqual(PerceptronBootstrapSetupTool.PlazaScenePath, EditorBuildSettings.scenes[1].path);
             Assert.AreEqual(PerceptronBootstrapSetupTool.InteriorCasaMitoPath, EditorBuildSettings.scenes[2].path);
             Assert.AreEqual(PerceptronBootstrapSetupTool.InteriorLabLumaPath, EditorBuildSettings.scenes[3].path);
-            Assert.AreEqual(PerceptronBootstrapSetupTool.PersistentCorePath, EditorBuildSettings.scenes[4].path);
+            Assert.AreEqual(PerceptronBootstrapSetupTool.InteriorObservatorioPath, EditorBuildSettings.scenes[4].path);
+            Assert.AreEqual(PerceptronBootstrapSetupTool.InteriorTallerPath, EditorBuildSettings.scenes[5].path);
+            Assert.AreEqual(PerceptronBootstrapSetupTool.InteriorInvernaderoPath, EditorBuildSettings.scenes[6].path);
+            Assert.AreEqual(PerceptronBootstrapSetupTool.PersistentCorePath, EditorBuildSettings.scenes[7].path);
         }
 
         [Test]
@@ -105,10 +108,13 @@ namespace Perceptron.Tests.EditMode
         [Test]
         public void IndependentInteriors_HaveSolidBackdrop_WalkableRoomBounds_AndReturnPortals()
         {
-            (string path, string expectedReturnSpawn)[] interiors =
+            (string path, string expectedTargetScene, string expectedReturnSpawn)[] interiors =
             {
-                (PerceptronBootstrapSetupTool.InteriorCasaMitoPath, "from_casa_mito"),
-                (PerceptronBootstrapSetupTool.InteriorLabLumaPath, "from_lab_luma")
+                (PerceptronBootstrapSetupTool.InteriorCasaMitoPath, "AldeaBrisa", "from_casa_mito"),
+                (PerceptronBootstrapSetupTool.InteriorLabLumaPath, "AldeaBrisa", "from_lab_luma"),
+                (PerceptronBootstrapSetupTool.InteriorObservatorioPath, "PlazaDeLaCiencia", "from_observatorio"),
+                (PerceptronBootstrapSetupTool.InteriorTallerPath, "PlazaDeLaCiencia", "from_taller"),
+                (PerceptronBootstrapSetupTool.InteriorInvernaderoPath, "PlazaDeLaCiencia", "from_invernadero")
             };
 
             foreach (var spec in interiors)
@@ -129,7 +135,7 @@ namespace Perceptron.Tests.EditMode
 
                 PortalInteractable exitDoor = Object.FindAnyObjectByType<PortalInteractable>();
                 Assert.IsNotNull(exitDoor);
-                Assert.AreEqual("AldeaBrisa", exitDoor.TargetSceneName);
+                Assert.AreEqual(spec.expectedTargetScene, exitDoor.TargetSceneName);
                 Assert.AreEqual(spec.expectedReturnSpawn, exitDoor.TargetSpawnId);
             }
         }

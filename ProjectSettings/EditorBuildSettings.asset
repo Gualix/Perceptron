@@ -18,6 +18,15 @@ EditorBuildSettings:
     path: Assets/_Scenes/Interior_LabLuma.unity
     guid: 0cb8304779fb4ab4288427c6964ea433
   - enabled: 1
+    path: Assets/_Scenes/Interior_Observatorio.unity
+    guid: b0271beadda07de46a44fecfa9fff0ca
+  - enabled: 1
+    path: Assets/_Scenes/Interior_Taller.unity
+    guid: 1291078e6c42b8d4db0eb00a1510bb94
+  - enabled: 1
+    path: Assets/_Scenes/Interior_Invernadero.unity
+    guid: c8bd1e6ae85d2664b853586700636b57
+  - enabled: 1
     path: Assets/_Scenes/Persistent_Core.unity
     guid: c24f39717a15ee94baded8d143f9c182
   m_configObjects:

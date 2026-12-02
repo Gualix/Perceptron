@@ -12,11 +12,11 @@
 ## 2. Pilares y Ciclo de Juego
 * **Exploración:** Recorrer islas flotantes independientes, pueblos, rutas e interiores.
 * **Colección:** Adquirir los **8 Agentes Sintéticos** mediante rescate, reparación y misiones de vínculo (sin capturas violentas).
-* **Resolución STEAM:** Desafíos científicos no violentos con retroalimentación, pistas y oportunidad de corregir errores.
+* **Resolución STEAM (Minijuegos estilo *Mario Party*):** Desafíos científicos dinámicos, ágiles y no violentos (30–60 s) en micro-arenas 3D donde Mito y su Agente recolectan físicamente datos limpios, piezas o herramientas esquivando ruido/obstáculos (al estilo *Mario Party*), para luego ejecutar y validar la solución en la terminal con retroalimentación clara.
 * **Reconstrucción:** Cada terminal restaurada transforma la isla y desbloquea nuevas rutas.
 
 ```text
-Explorar -> Encontrar necesidad -> Adquirir/seleccionar Agente -> Resolver desafío STEAM -> Recibir datos/afinidad -> Restaurar conexión -> Descubrir nueva isla
+Explorar -> Encontrar necesidad -> Adquirir/seleccionar Agente -> Minijuego STEAM (recolectar datos/herramientas) -> Ejecutar reto en terminal -> Restaurar conexión -> Nueva isla
 ```
 
 ## 3. Universo y Conflicto Central: *La Tormenta de Ruido*

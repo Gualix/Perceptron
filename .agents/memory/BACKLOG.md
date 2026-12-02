@@ -1,16 +1,12 @@
 # Memoria Corta — Backlog Activo (PERCEPTRON)
 
-## Completados (`PER-001` – `PER-026`)
-* **Base VR y Mundo (`PER-001`–`PER-020`):** Arquitectura limpia `.asmdef`, URP + OpenXR + Meta XR SDK, `MitoPlayerController`, `IslandWalkableBounds`, portales aditivos, `SaveSystem` JSON con `.bak`, `AldeaBrisa` y `PlazaDeLaCiencia`.
-* **Core Jugable `v0.1` (`PER-021`–`PER-026`):**
-  * `PER-021`: `WorldSpaceCrystalChallengePanel` (foco `Stick Izq. + A/B`) + `SteamTerminalInteractable` + `CrystalChallengeSession`.
-  * `PER-022`: `ActOneQuestEvaluator`, diálogos reactivos (`ActOneNpcDialogueInteractable`), portal norte condicional y arranque en `AldeaBrisa` (`Index 0`).
-  * `PER-023`: `WorldSpaceAgentsMenuPanel` (`X`) + `WorldSpaceInventoryPanel` (`Y`) con objetivo actual y guardado rápido.
-  * `PER-024`: `AgentSkillController` (`Gatillo Der.` / `F`) + `ScannableDataNode` (pulso naranja cero GC).
-  * `PER-025`: Escenas independientes `Interior_CasaMito.unity` e `Interior_LabLuma.unity` con retorno por `SpawnPointMarker`.
-  * `PER-026`: Ventana `Perceptron — Island Builder` (`PerceptronIslandBuilderWindow`) sobre `IslandConfigSO`.
-* **Estado de pruebas:** `14/14` NUnit EditMode en verde.
+## Completados (`PER-001` – `PER-027`)
+* **Base VR, Core y Mundo (`PER-001`–`PER-026`):** Arquitectura limpia `.asmdef`, URP + OpenXR + Meta XR SDK, `MitoPlayerController`, `IslandWalkableBounds`, `SaveSystem` JSON + `.bak`, `WorldSpaceCrystalChallengePanel`, `ActOneQuestEvaluator`, menús `X`/`Y`, escaneo de Nimbo, interiores independientes e `Island Builder`.
+* **`PER-027` · Escala y Arte Diorama:** Cámara más cercana (`15.5–16.8 m` islas, `10.2–10.8 m` interiores), Mito `1.5x` (`1.725 m`), parches orgánicos de césped, adoquines, faroles, cercas, flores e interiores detallados.
 
-## Siguientes Prioridades (Cierre `v0.1`)
-1. **PER-027 · XR:** Calibrar escala aparente *Moss VR* (`1.5–3.0 m`) en Meta Quest 2.
-2. **PER-028 · QA:** Perfilado a 72 FPS estables en Meta Quest 2 y playthrough completo de 15–20 min.
+## Siguientes Prioridades (`Minijuegos STEAM estilo Mario Party` + QA)
+1. **PER-029 · STEAM-Minigame:** Motor `SteamMinigameSession` + `DioramaMinigameArena` (`3-2-1-¡YA!`, cronómetro amable, recolección física).
+2. **PER-030 · STEAM-Minigame:** Minijuego 3D de **Nimbo** (*Cosecha de Cristales Limpios*) en `AldeaBrisa`.
+3. **PER-031 · STEAM-Minigame:** Minijuego de recolección de herramientas en `PlazaDeLaCiencia`.
+4. **PER-032 · Polish:** Feedback visual/háptico Touch en recolección de datos vs ruido.
+5. **PER-028 · QA:** Perfilado 72 FPS estables en Meta Quest 2.

@@ -200,14 +200,14 @@ namespace Perceptron.Editor
             GameObject root = new GameObject("Hero_Mito_3D");
             GameObject inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx, root.transform);
             inst.name = "Model_Mesh";
-            Bounds b = NormalizeAndAssignMaterial(inst, mat, targetHeight: 1.15f);
+            Bounds b = NormalizeAndAssignMaterial(inst, mat, targetHeight: 1.725f);
             Animator anim = inst.GetComponent<Animator>() ?? inst.AddComponent<Animator>();
             anim.runtimeAnimatorController = ctrl;
             anim.applyRootMotion = false;
 
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             Object.DestroyImmediate(root);
-            Debug.Log($"[Perceptron] Mito prefab built (nativeH={b.size.y:F2}m -> 1.15m).");
+            Debug.Log($"[Perceptron] Mito prefab built 1.5x (nativeH={b.size.y:F2}m -> 1.725m).");
             return saved;
         }
 
@@ -233,11 +233,11 @@ namespace Perceptron.Editor
             GameObject root = new GameObject("Building_HouseA_3D");
             GameObject inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx, root.transform);
             inst.name = "Model_Mesh";
-            NormalizeAndAssignMaterial(inst, mat, targetHeight: 2.75f);
+            NormalizeAndAssignMaterial(inst, mat, targetHeight: 3.45f);
 
             BoxCollider col = root.AddComponent<BoxCollider>();
-            col.center = new Vector3(0f, 1.25f, 0f);
-            col.size = new Vector3(2.55f, 2.50f, 2.25f);
+            col.center = new Vector3(0f, 1.55f, 0f);
+            col.size = new Vector3(3.05f, 3.10f, 2.65f);
 
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             Object.DestroyImmediate(root);
@@ -250,10 +250,10 @@ namespace Perceptron.Editor
             const string palPath = folder + "/TreePalette.png";
             (string obj, string prefab, float h)[] specs =
             {
-                ("01_RoundTree.obj",   "Prefab_Tree_01_Round.prefab",   2.95f),
-                ("02_ClusterTree.obj", "Prefab_Tree_02_Cluster.prefab", 3.15f),
-                ("03_PineTree.obj",    "Prefab_Tree_03_Pine.prefab",    3.20f),
-                ("04_TallTree.obj",    "Prefab_Tree_04_Tall.prefab",    3.40f)
+                ("01_RoundTree.obj",   "Prefab_Tree_01_Round.prefab",   3.55f),
+                ("02_ClusterTree.obj", "Prefab_Tree_02_Cluster.prefab", 3.80f),
+                ("03_PineTree.obj",    "Prefab_Tree_03_Pine.prefab",    3.90f),
+                ("04_TallTree.obj",    "Prefab_Tree_04_Tall.prefab",    4.15f)
             };
 
             ConfigurePaletteTexture(palPath);
@@ -351,19 +351,21 @@ namespace Perceptron.Editor
             const string prefabPath = PrefabsFolder + "/Prefab_Agent_Nimbo.prefab";
             Mesh ico = GetOrCreateFlatIcosahedronMesh();
             Material matOrange = GetMat("Nimbo_Orange", "#F28430", 0.12f, emissiveHex: "#4D1F05");
-            Material matWhite = GetMat("Nimbo_EyeWhite", "#FFFFFF", 0.10f);
-            Material matDark = GetMat("Nimbo_EyeDark", "#1F2937", 0.10f);
+            Material matAmber  = GetMat("WarnAmber",    "#F29B30", 0.18f, emissiveHex: "#8A4608");
+            Material matWhite  = GetMat("Nimbo_EyeWhite", "#FFFFFF", 0.10f);
+            Material matDark   = GetMat("Nimbo_EyeDark", "#1F2937", 0.10f);
 
             GameObject root = new GameObject("Agent_Nimbo");
-            CreateCustomMesh("Puff_Center", root.transform, ico, new Vector3(0f, 0.34f, 0f), new Vector3(0.42f, 0.34f, 0.34f), matOrange);
-            CreateCustomMesh("Puff_Left",   root.transform, ico, new Vector3(-0.28f, 0.28f, 0f), new Vector3(0.28f, 0.25f, 0.26f), matOrange);
-            CreateCustomMesh("Puff_Right",  root.transform, ico, new Vector3( 0.28f, 0.28f, 0f), new Vector3(0.28f, 0.25f, 0.26f), matOrange);
-            CreateCustomMesh("Puff_Top",    root.transform, ico, new Vector3(-0.08f, 0.56f, 0f), new Vector3(0.24f, 0.22f, 0.22f), matOrange);
+            CreateCustomMesh("Puff_Center", root.transform, ico, new Vector3(0f, 0.46f, 0f), new Vector3(0.58f, 0.46f, 0.46f), matOrange);
+            CreateCustomMesh("Puff_Left",   root.transform, ico, new Vector3(-0.38f, 0.38f, 0f), new Vector3(0.38f, 0.34f, 0.36f), matOrange);
+            CreateCustomMesh("Puff_Right",  root.transform, ico, new Vector3( 0.38f, 0.38f, 0f), new Vector3(0.38f, 0.34f, 0.36f), matOrange);
+            CreateCustomMesh("Puff_Top",    root.transform, ico, new Vector3(-0.10f, 0.76f, 0f), new Vector3(0.34f, 0.30f, 0.30f), matOrange);
+            CreateCustomMesh("Crystal_Ant", root.transform, ico, new Vector3( 0.14f, 0.86f, 0f), new Vector3(0.14f, 0.22f, 0.14f), matAmber);
 
-            CreateSphere("Eye_L", root.transform, new Vector3(-0.12f, 0.36f, 0.28f), Vector3.one * 0.10f, matWhite);
-            CreateSphere("Eye_R", root.transform, new Vector3( 0.12f, 0.36f, 0.28f), Vector3.one * 0.10f, matWhite);
-            CreateSphere("Pupil_L", root.transform, new Vector3(-0.12f, 0.36f, 0.32f), Vector3.one * 0.055f, matDark);
-            CreateSphere("Pupil_R", root.transform, new Vector3( 0.12f, 0.36f, 0.32f), Vector3.one * 0.055f, matDark);
+            CreateSphere("Eye_L", root.transform, new Vector3(-0.16f, 0.49f, 0.38f), Vector3.one * 0.135f, matWhite);
+            CreateSphere("Eye_R", root.transform, new Vector3( 0.16f, 0.49f, 0.38f), Vector3.one * 0.135f, matWhite);
+            CreateSphere("Pupil_L", root.transform, new Vector3(-0.16f, 0.49f, 0.44f), Vector3.one * 0.075f, matDark);
+            CreateSphere("Pupil_R", root.transform, new Vector3( 0.16f, 0.49f, 0.44f), Vector3.one * 0.075f, matDark);
 
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             Object.DestroyImmediate(root);
@@ -469,6 +471,7 @@ namespace Perceptron.Editor
             CreateCustomMesh("Island_CliffDeep",  islandRoot.transform, cliffDeep,  Vector3.zero, Vector3.one, matDirtDeep);
 
             BuildPlazaPaths(worldRoot.transform, matStoneLight, matStoneMid, matSandPath);
+            BuildMeadowGroundDetails(worldRoot.transform, icoMesh, isPlaza: true);
             BuildAtomFountain(worldRoot.transform, new Vector3(0f, 0f, 0.25f), torusMesh, matStoneLight, matStoneMid, matWaterCyan, matSilver, matAtomRed);
             BuildObservatory(worldRoot.transform, new Vector3(-4.2f, 0f, 3.25f), 138f, domeMesh, matWallCream, matRoofCoral, matWoodDark, matWhiteDome, matDarkMetal, matSilver, matWindowBlue, matStoneMid);
             BuildGearsWorkshop(worldRoot.transform, new Vector3(2.65f, 0f, 4.65f), -150f, gableRoofMesh, gearMesh, matWallWood, matWoodDark, matRoofPurple, matRoofPeach, matBrass, matStoneDark, matWindowBlue);
@@ -486,6 +489,16 @@ namespace Perceptron.Editor
             BuildParkBench(worldRoot.transform, new Vector3(-2.65f, 0f, 1.25f),  128f, matWoodDark, matDarkMetal);
             BuildParkBench(worldRoot.transform, new Vector3(-0.65f, 0f, 3.35f),  176f, matWoodDark, matDarkMetal);
             BuildParkBench(worldRoot.transform, new Vector3( 3.15f, 0f, 2.05f), -122f, matWoodDark, matDarkMetal);
+
+            // Plaza lanterns, flower planters & wooden cliff fences
+            Material matLanternGlow = GetMat("LanternGlow", "#FFBE48", 0.20f, 0f, "#E08A1E");
+            BuildLanternPost(worldRoot.transform, new Vector3(-2.15f, 0f, -0.95f),  35f, matWoodDark, matDarkMetal, matLanternGlow);
+            BuildLanternPost(worldRoot.transform, new Vector3( 2.25f, 0f, -1.05f), -35f, matWoodDark, matDarkMetal, matLanternGlow);
+            BuildLanternPost(worldRoot.transform, new Vector3( 4.65f, 0f, -3.75f), 135f, matWoodDark, matDarkMetal, matLanternGlow);
+            BuildFlowerPlanter(worldRoot.transform, new Vector3(-1.55f, 0f,  2.85f), -42f, matWoodDark, matBushMid, matRoofCoral, matPotionPink);
+            BuildFlowerPlanter(worldRoot.transform, new Vector3( 2.95f, 0f, -1.35f),  18f, matWoodDark, matBushMid, matLanternGlow, matWaterCyan);
+            BuildWoodenFence(worldRoot.transform, new Vector3(-2.95f, 0f, -6.35f), 12f, 2, matWoodDark);
+            BuildWoodenFence(worldRoot.transform, new Vector3( 6.85f, 0f,  2.55f), 98f, 2, matWoodDark);
 
             GameObject natureRoot = new GameObject("Nature_Plaza");
             natureRoot.transform.SetParent(worldRoot.transform, false);
@@ -506,8 +519,9 @@ namespace Perceptron.Editor
             BuildFacetedRock(natureRoot.transform, new Vector3(0.75f, 0f, -6.15f), 0.72f, icoMesh, matStoneMid);
 
             PlaceSkyCloudsRing(cloudPrefabs);
+            // Closer default diorama camera (16.8m instead of 26.5m) centered on the active plaza!
             SetupIslandSystems("PLAZA DE LA CIENCIA", walkablePoly, worldRoot.transform, new Vector3(-2.15f, 0f, -2.55f), 42f,
-                new Vector3(0f, -2.35f, 0f), 35f, 26.5f, mitoPrefab, nimboPrefab);
+                new Vector3(0f, -0.95f, 0f), 37f, 16.8f, mitoPrefab, nimboPrefab);
 
             EditorSceneManager.SaveScene(scene, PlazaScenePath);
             Debug.Log("[Perceptron] PlazaDeLaCiencia.unity built.");
@@ -537,17 +551,24 @@ namespace Perceptron.Editor
             Material matDirtMid    = GetMat("DirtMid",    "#694530", 0.05f);
             Material matDirtDeep   = GetMat("DirtDeep",   "#4C3122", 0.05f);
             Material matSandPath   = GetMat("SandPath",   "#F2CE82", 0.06f);
+            Material matSandTrim   = GetMat("SandTrim",   "#DDA95B", 0.06f);
             Material matStoneLight = GetMat("StoneLight", "#C4BEB5", 0.07f);
+            Material matStoneMid   = GetMat("StoneMid",   "#9B9794", 0.07f);
             Material matStoneDark  = GetMat("StoneDark",  "#6F727A", 0.08f);
             Material matPortalGlow = GetMat("PortalGlow", "#8DF2FF", 0.20f, 0f, "#38C8FF");
             Material matHoloBlue   = GetTransparentMat("HoloScreen", new Color(0.36f, 0.88f, 1.00f, 0.62f), "#28B8E8");
             Material matWoodDark   = GetMat("WoodDark",   "#8B5634", 0.08f);
             Material matWallWood   = GetMat("WallWood",   "#C99B68", 0.08f);
+            Material matDarkMetal  = GetMat("DarkMetal",  "#4A545E", 0.25f, 0.25f);
             Material matLumaCoat   = GetMat("LumaCoat",   "#EEF4F8", 0.08f);
             Material matLumaTeal   = GetMat("LumaTeal",   "#2A92A8", 0.10f);
             Material matSkin       = GetMat("NpcSkin",    "#F4C7A1", 0.08f);
             Material matWarnAmber  = GetMat("WarnAmber",  "#F29B30", 0.15f, 0f, "#8A4608");
+            Material matLantern    = GetMat("LanternGlow","#FFBE48", 0.20f, 0f, "#E08A1E");
+            Material matRoofCoral  = GetMat("RoofCoral",  "#E87643", 0.10f);
+            Material matPotionPink = GetMat("PotionPink", "#E356CC", 0.20f, 0f, "#A62890");
             Material matBushMid    = GetMat("BushMid",    "#67A330", 0.08f);
+            Material matBushDark   = GetMat("BushDark",   "#477D26", 0.08f);
 
             GameObject worldRoot = new GameObject("Diorama_WorldRoot");
             GameObject islandRoot = new GameObject("FloatingIsland_Terrain");
@@ -557,46 +578,84 @@ namespace Perceptron.Editor
             CreateCustomMesh("Island_CliffMid",   islandRoot.transform, cliffMid,   Vector3.zero, Vector3.one, matDirtMid);
             CreateCustomMesh("Island_CliffDeep",  islandRoot.transform, cliffDeep,  Vector3.zero, Vector3.one, matDirtDeep);
 
-            // Cozy village sandy crossroads
-            CreateBox("Path_CrossNS", worldRoot.transform, new Vector3(0f, 0.025f, 0f), new Vector3(1.9f, 0.024f, 11.2f), matSandPath, false);
-            CreateBox("Path_CrossEW", worldRoot.transform, new Vector3(0f, 0.025f, -0.5f), new Vector3(11.0f, 0.024f, 1.9f), matSandPath, false);
-            CreateCylinder("Village_Square", worldRoot.transform, new Vector3(0f, 0.03f, -0.5f), new Vector3(4.2f, 0.024f, 4.2f), matStoneLight, false);
+            // Rich layered meadow patches, wildflowers & cobblestone paths!
+            BuildMeadowGroundDetails(worldRoot.transform, icoMesh, isPlaza: false);
 
-            // Mito's House & Dra. Luma's Lab (real Tripo 3D houseA.fbx + interactive doors to independent interior scenes!)
-            PlacePrefab(housePrefab, worldRoot.transform, "House_Mito",    new Vector3(-3.8f, 0f, 2.2f), -135f, 1f);
-            PlacePrefab(housePrefab, worldRoot.transform, "House_DraLuma", new Vector3( 3.6f, 0f, -3.2f), -45f, 1f);
+            GameObject villageGround = new GameObject("Village_GroundPaths");
+            villageGround.transform.SetParent(worldRoot.transform, false);
+            CreateBox("Path_BorderNS", villageGround.transform, new Vector3(0f, 0.016f, 0.2f), new Vector3(2.22f, 0.020f, 11.4f), matSandTrim, false);
+            CreateBox("Path_CrossNS",  villageGround.transform, new Vector3(0f, 0.024f, 0.2f), new Vector3(1.88f, 0.022f, 11.1f), matSandPath, false);
+            CreateBox("Path_BorderEW", villageGround.transform, new Vector3(0f, 0.016f, -0.5f), new Vector3(11.3f, 0.020f, 2.20f), matSandTrim, false);
+            CreateBox("Path_CrossEW",  villageGround.transform, new Vector3(0f, 0.024f, -0.5f), new Vector3(10.9f, 0.022f, 1.86f), matSandPath, false);
 
-            BuildDoorStepTrigger(worldRoot.transform, "Door_CasaMito", new Vector3(-2.75f, 0f, 1.20f), 135f, matSandPath,
+            // Central stone mosaic plaza with compass inlay
+            CreateCylinder("Square_OuterRing", villageGround.transform, new Vector3(0f, 0.022f, -0.5f), new Vector3(4.95f, 0.022f, 4.95f), matStoneDark, false);
+            CreateCylinder("Square_MainDisk",  villageGround.transform, new Vector3(0f, 0.030f, -0.5f), new Vector3(4.55f, 0.022f, 4.55f), matStoneLight, false);
+            CreateCylinder("Square_InnerRing", villageGround.transform, new Vector3(0f, 0.036f, -0.5f), new Vector3(2.85f, 0.020f, 2.85f), matStoneMid, false);
+            CreateBox("Compass_NS", villageGround.transform, new Vector3(0f, 0.039f, -0.5f), new Vector3(0.32f, 0.018f, 4.10f), matSandPath, false);
+            CreateBox("Compass_EW", villageGround.transform, new Vector3(0f, 0.039f, -0.5f), new Vector3(4.10f, 0.018f, 0.32f), matSandPath, false);
+
+            // Stepping stone trails to Mito's House, Luma's Lab, Nimbo's clearing, and North Portal
+            BuildCobblestoneTrail(villageGround.transform, new Vector3(-0.9f, 0f, -0.1f), new Vector3(-2.65f, 0f, 1.05f), 5, matStoneLight, matStoneMid);
+            BuildCobblestoneTrail(villageGround.transform, new Vector3( 0.9f, 0f, -0.9f), new Vector3( 2.45f, 0f, -2.15f), 5, matStoneLight, matStoneMid);
+            BuildCobblestoneTrail(villageGround.transform, new Vector3(-1.8f, 0f, -1.1f), new Vector3(-3.95f, 0f, -2.65f), 5, matStoneLight, matStoneMid);
+            BuildCobblestoneTrail(villageGround.transform, new Vector3( 0f,   0f,  1.8f), new Vector3( 0f,    0f,  5.25f), 6, matStoneLight, matStoneMid);
+
+            // Mito's House & Dra. Luma's Lab (scaled 3.45m tall to match 1.5x Mito!)
+            PlacePrefab(housePrefab, worldRoot.transform, "House_Mito",    new Vector3(-4.05f, 0f,  2.35f), -135f, 1f);
+            PlacePrefab(housePrefab, worldRoot.transform, "House_DraLuma", new Vector3( 3.85f, 0f, -3.45f),  -45f, 1f);
+
+            BuildDoorStepTrigger(worldRoot.transform, "Door_CasaMito", new Vector3(-2.65f, 0f, 1.05f), 135f, matSandPath,
                 "[A] Entrar a Casa de Mito", "Interior_CasaMito", InteriorCasaMitoPath, "default", ActOneFlags.VisitedMitoHouse);
-            CreateSpawnMarker(worldRoot.transform, "Spawn_FromCasaMito", new Vector3(-2.35f, 0f, 0.85f), 135f, "from_casa_mito");
+            CreateSpawnMarker(worldRoot.transform, "Spawn_FromCasaMito", new Vector3(-2.15f, 0f, 0.65f), 135f, "from_casa_mito");
 
-            BuildDoorStepTrigger(worldRoot.transform, "Door_LabLuma", new Vector3(2.60f, 0f, -2.25f), -45f, matStoneLight,
+            BuildDoorStepTrigger(worldRoot.transform, "Door_LabLuma", new Vector3(2.45f, 0f, -2.15f), -45f, matStoneLight,
                 "[A] Entrar al Laboratorio de Luma", "Interior_LabLuma", InteriorLabLumaPath, "default", ActOneFlags.VisitedLumaLab);
-            CreateSpawnMarker(worldRoot.transform, "Spawn_FromLabLuma", new Vector3(2.20f, 0f, -1.85f), -45f, "from_lab_luma");
+            CreateSpawnMarker(worldRoot.transform, "Spawn_FromLabLuma", new Vector3(1.95f, 0f, -1.65f), -45f, "from_lab_luma");
             CreateSpawnMarker(worldRoot.transform, "Spawn_FromPlaza", new Vector3(0f, 0f, 4.35f), 180f, "from_plaza");
 
-            // Central Broken Data Terminal (Act I STEAM Challenge!)
+            // Central Broken Data Terminal (detailed pedestal + antenna + console!)
             GameObject term = new GameObject("Terminal_AldeaBrisa");
             term.transform.SetParent(worldRoot.transform, false);
             term.transform.localPosition = new Vector3(0f, 0f, -0.5f);
-            CreateBox("Term_Base", term.transform, new Vector3(0f, 0.45f, 0f), new Vector3(1.1f, 0.9f, 0.8f), matStoneDark, false);
-            GameObject termScreen = CreateBox("Term_Screen", term.transform, new Vector3(0f, 1.15f, 0f), new Vector3(1.2f, 0.72f, 0.2f), matWarnAmber, false);
+            CreateCylinder("Term_Plinth", term.transform, new Vector3(0f, 0.08f, 0f), new Vector3(1.65f, 0.08f, 1.65f), matStoneDark, false);
+            CreateBox("Term_Base",   term.transform, new Vector3(0f, 0.56f, 0f), new Vector3(1.18f, 0.96f, 0.86f), matStoneDark, false);
+            CreateBox("Term_Desk",   term.transform, new Vector3(0f, 0.96f, 0.28f), new Vector3(1.06f, 0.10f, 0.42f), matDarkMetal, false, Quaternion.Euler(18f, 0f, 0f));
+            GameObject termScreen = CreateBox("Term_Screen", term.transform, new Vector3(0f, 1.42f, -0.05f), new Vector3(1.38f, 0.86f, 0.18f), matWarnAmber, false, Quaternion.Euler(-8f, 0f, 0f));
+            CreateCylinder("Term_Antenna", term.transform, new Vector3(0.48f, 2.05f, -0.10f), new Vector3(0.07f, 0.42f, 0.07f), matDarkMetal, false);
+            CreateSphere("Term_Beacon",    term.transform, new Vector3(0.48f, 2.50f, -0.10f), Vector3.one * 0.18f, matWarnAmber);
             BoxCollider tCol = term.AddComponent<BoxCollider>();
-            tCol.center = new Vector3(0f, 0.8f, 0f); tCol.size = new Vector3(1.25f, 1.6f, 0.9f);
+            tCol.center = new Vector3(0f, 1.0f, 0f); tCol.size = new Vector3(1.40f, 2.0f, 1.05f);
             term.AddComponent<SteamTerminalInteractable>().Configure(
-                nimboChallenge, termScreen.GetComponent<Renderer>(), matWarnAmber, matHoloBlue, practiceMode: false, radius: 2.6f, promptHeight: 2.25f);
+                nimboChallenge, termScreen.GetComponent<Renderer>(), matWarnAmber, matHoloBlue, practiceMode: false, radius: 2.85f, promptHeight: 2.65f);
 
-            // NPC: Dra. Luma (state-reactive Act I dialogue!)
+            // NPC: Dra. Luma (scaled 1.5x to ~1.72m with lab coat collar, sleeves, hair bun & data tablet!)
             GameObject luma = new GameObject("NPC_DraLuma");
             luma.transform.SetParent(worldRoot.transform, false);
-            luma.transform.localPosition = new Vector3(1.85f, 0f, -1.65f);
-            luma.transform.localRotation = Quaternion.Euler(0f, -45f, 0f);
-            CreateCylinder("Luma_Body", luma.transform, new Vector3(0f, 0.45f, 0f), new Vector3(0.48f, 0.45f, 0.48f), matLumaCoat, false);
-            CreateSphere("Luma_Head",   luma.transform, new Vector3(0f, 1.05f, 0f), Vector3.one * 0.44f, matSkin);
-            CreateSphere("Luma_Hair",   luma.transform, new Vector3(0f, 1.16f, -0.05f), new Vector3(0.48f, 0.34f, 0.48f), matLumaTeal);
+            luma.transform.localPosition = new Vector3(1.55f, 0f, -2.55f);
+            luma.transform.localRotation = Quaternion.Euler(0f, -35f, 0f);
+            CreateCylinder("Luma_Legs",   luma.transform, new Vector3(0f, 0.34f, 0f), new Vector3(0.38f, 0.34f, 0.38f), matDarkMetal, false);
+            CreateCylinder("Luma_Coat",   luma.transform, new Vector3(0f, 0.82f, 0f), new Vector3(0.68f, 0.54f, 0.62f), matLumaCoat, false);
+            CreateBox("Luma_Shirt",       luma.transform, new Vector3(0f, 0.96f, 0.26f), new Vector3(0.28f, 0.46f, 0.12f), matLumaTeal, false);
+            CreateSphere("Luma_Head",     luma.transform, new Vector3(0f, 1.48f, 0f), Vector3.one * 0.56f, matSkin);
+            CreateSphere("Luma_Hair",     luma.transform, new Vector3(0f, 1.60f, -0.06f), new Vector3(0.62f, 0.46f, 0.62f), matLumaTeal);
+            CreateSphere("Luma_Bun",      luma.transform, new Vector3(0f, 1.76f, -0.28f), Vector3.one * 0.26f, matLumaTeal);
+            CreateBox("Luma_Tablet",      luma.transform, new Vector3(0.36f, 0.98f, 0.30f), new Vector3(0.28f, 0.36f, 0.05f), matHoloBlue, false, Quaternion.Euler(28f, -18f, 0f));
             CapsuleCollider lCol = luma.AddComponent<CapsuleCollider>();
-            lCol.center = new Vector3(0f, 0.7f, 0f); lCol.radius = 0.42f; lCol.height = 1.4f;
-            luma.AddComponent<ActOneNpcDialogueInteractable>().Configure(ActOneSpeakerRole.DraLuma, "[A] Hablar con Dra. Luma", 2.65f, 2.05f);
+            lCol.center = new Vector3(0f, 0.90f, 0f); lCol.radius = 0.48f; lCol.height = 1.80f;
+            luma.AddComponent<ActOneNpcDialogueInteractable>().Configure(ActOneSpeakerRole.DraLuma, "[A] Hablar con Dra. Luma", 2.85f, 2.45f);
+
+            // Village cozy details: Lanterns, flower planters, wooden fences, crates & barrels, park bench!
+            BuildLanternPost(worldRoot.transform, new Vector3(-2.15f, 0f,  1.95f), 135f, matWoodDark, matDarkMetal, matLantern);
+            BuildLanternPost(worldRoot.transform, new Vector3( 1.85f, 0f,  1.25f), -90f, matWoodDark, matDarkMetal, matLantern);
+            BuildLanternPost(worldRoot.transform, new Vector3(-1.65f, 0f,  4.85f),   0f, matWoodDark, matDarkMetal, matLantern);
+            BuildFlowerPlanter(worldRoot.transform, new Vector3(-4.85f, 0f, 0.65f),  45f, matWoodDark, matBushMid, matRoofCoral, matLantern);
+            BuildFlowerPlanter(worldRoot.transform, new Vector3( 4.65f, 0f,-1.85f), -45f, matWoodDark, matBushMid, matPotionPink, matPortalGlow);
+            BuildCrateAndBarrelSet(worldRoot.transform, new Vector3(-2.65f, 0f, 3.65f), 22f, matWallWood, matWoodDark, matDarkMetal);
+            BuildCrateAndBarrelSet(worldRoot.transform, new Vector3( 4.85f, 0f,-4.25f),-35f, matWallWood, matWoodDark, matDarkMetal);
+            BuildWoodenFence(worldRoot.transform, new Vector3(-5.35f, 0f,  2.85f),  72f, 2, matWoodDark);
+            BuildWoodenFence(worldRoot.transform, new Vector3( 2.85f, 0f,  4.85f), -24f, 2, matWoodDark);
+            BuildParkBench(worldRoot.transform, new Vector3(-1.95f, 0f, -2.55f), 38f, matWoodDark, matDarkMetal);
 
             // Wild Nimbo waiting to be rescued! (Acquires Nimbo -> follows Mito everywhere & persists across reloads!)
             if (nimboPrefab != null)
@@ -605,13 +664,13 @@ namespace Perceptron.Editor
                 nimboSpot.name = "AgentPickup_Nimbo";
                 nimboSpot.transform.localPosition = new Vector3(-4.2f, 0.35f, -2.8f);
                 CapsuleCollider nCol = nimboSpot.AddComponent<CapsuleCollider>();
-                nCol.radius = 0.55f; nCol.height = 1.2f;
+                nCol.radius = 0.65f; nCol.height = 1.4f;
                 AgentRescueInteractable rescue = nimboSpot.AddComponent<AgentRescueInteractable>();
                 rescue.Configure(AgentId.Nimbo, "NIMBO", "[A] Ayudar a Nimbo", new[]
                 {
                     "¡Bip-bup! Soy Nimbo, un Agente de Datos. La Tormenta de Ruido mezcló mis cristales.",
                     "¡Gracias por estabilizarme, Mito! Vayamos juntos a reparar la terminal central o pulsa [Gatillo Der.] para escanear datos."
-                });
+                }, radius: 2.75f);
             }
 
             // Scannable Data Nodes for Nimbo's Right-Trigger skill!
@@ -640,13 +699,14 @@ namespace Perceptron.Editor
                 (new Vector3( 2.4f, 0f, -6.2f), 2, -40f, 0.90f)
             };
             for (int i = 0; i < trees.Length; i++) PlacePrefab(GetPrefab(treePrefabs, trees[i].idx), natureRoot.transform, $"Tree_{i + 1}", trees[i].p, trees[i].y, trees[i].s);
-            BuildFacetedBush(natureRoot.transform, new Vector3(-2.4f, 0f, -4.6f), icoMesh, matBushMid, 0.6f, true);
-            BuildFacetedRock(natureRoot.transform, new Vector3(4.5f, 0f, 3.6f), 0.72f, icoMesh, matStoneLight);
+            BuildFacetedBush(natureRoot.transform, new Vector3(-2.4f, 0f, -4.6f), icoMesh, matBushMid, 0.65f, true);
+            BuildFacetedBush(natureRoot.transform, new Vector3( 5.4f, 0f, -0.1f), icoMesh, matBushDark, 0.58f, true);
+            BuildFacetedRock(natureRoot.transform, new Vector3(4.5f, 0f, 3.6f), 0.78f, icoMesh, matStoneLight);
 
             PlaceSkyCloudsRing(cloudPrefabs);
-            // Mito starts outside his house facing the central village square!
-            SetupIslandSystems("ALDEA BRISA", walkablePoly, worldRoot.transform, new Vector3(-2.35f, 0f, 0.85f), 135f,
-                new Vector3(0f, -2.0f, 0f), 35f, 25.0f, mitoPrefab, nimboPrefab);
+            // Closer default camera (15.5m instead of 25m) centered right on Aldea Brisa!
+            SetupIslandSystems("ALDEA BRISA", walkablePoly, worldRoot.transform, new Vector3(-2.15f, 0f, 0.65f), 135f,
+                new Vector3(0f, -0.85f, 0f), 37f, 15.5f, mitoPrefab, nimboPrefab);
 
             EditorSceneManager.SaveScene(scene, AldeaScenePath);
             Debug.Log("[Perceptron] AldeaBrisa.unity built.");
@@ -661,41 +721,92 @@ namespace Perceptron.Editor
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             ConfigureFloatingIslandLighting(null);
 
-            Material matWoodFloor = GetMat("WallWood",   "#C99B68", 0.08f);
+            Mesh icoMesh = GetOrCreateFlatIcosahedronMesh();
+            Mesh torusMesh = GetOrCreateFlatTorusMesh("Mesh_FlatTorus_Orbit", 1.0f, 0.065f, 20, 6);
+
+            Material matWoodOak   = GetMat("WallWood",   "#C99B68", 0.08f);
+            Material matWoodHoney = GetMat("WoodHoney",  "#B68552", 0.08f);
             Material matWoodDark  = GetMat("WoodDark",   "#8B5634", 0.08f);
             Material matWallCream = GetMat("WallCream",  "#F0D6A8", 0.06f);
             Material matRugTeal   = GetMat("LumaTeal",   "#2A92A8", 0.08f);
             Material matBedCoral  = GetMat("RoofCoral",  "#E87643", 0.09f);
             Material matPillow    = GetMat("WhiteDome",  "#EEF2F5", 0.08f);
             Material matNoteGlow  = GetMat("WarnAmber",  "#F29B30", 0.15f, 0f, "#8A4608");
+            Material matLantern   = GetMat("LanternGlow","#FFBE48", 0.20f, 0f, "#E08A1E");
             Material matPortal    = GetMat("PortalGlow", "#8DF2FF", 0.20f, 0f, "#38C8FF");
+            Material matHoloBlue  = GetTransparentMat("HoloScreen", new Color(0.36f, 0.88f, 1.00f, 0.62f), "#28B8E8");
+            Material matWindowSky = GetMat("WindowSky",  "#74D2E8", 0.20f, 0f, "#2F96B5");
+            Material matGrassTop  = GetMat("GrassTop",   "#A4D43B", 0.08f);
+            Material matBushMid   = GetMat("BushMid",    "#67A330", 0.08f);
+            Material matBrass     = GetMat("BrassGold",  "#D9A648", 0.28f, 0.25f);
+            Material matPurple    = GetMat("RoofPurple", "#B85AB6", 0.10f);
+            Material matAtomRed   = GetMat("AtomRed",    "#DE4735", 0.14f);
 
             GameObject worldRoot = new GameObject("Diorama_WorldRoot");
-            BuildCutawayRoomShell(worldRoot.transform, 7.6f, 6.4f, matWoodFloor, matWoodDark, matWallCream);
+            BuildDetailedRoomShell(worldRoot.transform, 9.2f, 7.8f, matWoodOak, matWoodHoney, matWoodDark, matWallCream, matWindowSky, checkeredTiles: false);
 
-            // Cozy rug
-            CreateCylinder("Mito_Rug", worldRoot.transform, new Vector3(0f, 0.025f, 0.1f), new Vector3(3.1f, 0.02f, 2.4f), matRugTeal, false);
+            // Multi-ring woven rug in center of room
+            CreateCylinder("Rug_Outer",  worldRoot.transform, new Vector3(0f, 0.020f, 0.15f), new Vector3(3.85f, 0.018f, 2.95f), matBedCoral, false);
+            CreateCylinder("Rug_Middle", worldRoot.transform, new Vector3(0f, 0.026f, 0.15f), new Vector3(3.35f, 0.018f, 2.50f), matWallCream, false);
+            CreateCylinder("Rug_Inner",  worldRoot.transform, new Vector3(0f, 0.032f, 0.15f), new Vector3(2.85f, 0.018f, 2.05f), matRugTeal, false);
 
-            // Mito's Bed (top-left corner)
+            // Mito's Detailed Cozy Bed + Nightstand & Lamp (top-left corner)
             GameObject bed = new GameObject("Prop_MitoBed");
             bed.transform.SetParent(worldRoot.transform, false);
-            bed.transform.localPosition = new Vector3(-2.35f, 0f, 1.85f);
-            CreateBox("Frame",   bed.transform, new Vector3(0f, 0.24f, 0f), new Vector3(1.55f, 0.42f, 2.15f), matWoodDark, false);
-            CreateBox("Blanket", bed.transform, new Vector3(0f, 0.48f, -0.15f), new Vector3(1.45f, 0.14f, 1.65f), matBedCoral, false);
-            CreateBox("Pillow",  bed.transform, new Vector3(0f, 0.54f,  0.72f), new Vector3(1.10f, 0.16f, 0.46f), matPillow, false);
+            bed.transform.localPosition = new Vector3(-3.05f, 0f, 2.25f);
+            CreateBox("Frame",     bed.transform, new Vector3(0f, 0.26f, 0f),     new Vector3(1.85f, 0.44f, 2.55f), matWoodDark, false);
+            CreateBox("Headboard", bed.transform, new Vector3(0f, 0.78f, 1.20f),  new Vector3(1.92f, 0.96f, 0.16f), matWoodDark, false);
+            CreateBox("Mattress",  bed.transform, new Vector3(0f, 0.52f, -0.02f), new Vector3(1.72f, 0.16f, 2.36f), matPillow, false);
+            CreateBox("Blanket",   bed.transform, new Vector3(0f, 0.60f, -0.28f), new Vector3(1.75f, 0.14f, 1.75f), matBedCoral, false);
+            CreateBox("SheetFold", bed.transform, new Vector3(0f, 0.62f,  0.48f), new Vector3(1.76f, 0.15f, 0.28f), matPillow, false);
+            CreateBox("Pillow",    bed.transform, new Vector3(0f, 0.68f,  0.86f), new Vector3(1.18f, 0.18f, 0.52f), matPillow, false);
             BoxCollider bedCol = bed.AddComponent<BoxCollider>();
-            bedCol.center = new Vector3(0f, 0.45f, 0f); bedCol.size = new Vector3(1.65f, 0.90f, 2.20f);
+            bedCol.center = new Vector3(0f, 0.55f, 0f); bedCol.size = new Vector3(1.95f, 1.10f, 2.60f);
 
-            // Mito's Study Desk & Field Notebook (top-right)
+            GameObject nightStand = new GameObject("Prop_Nightstand");
+            nightStand.transform.SetParent(worldRoot.transform, false);
+            nightStand.transform.localPosition = new Vector3(-1.65f, 0f, 3.15f);
+            CreateBox("Cabinet", nightStand.transform, new Vector3(0f, 0.36f, 0f), new Vector3(0.76f, 0.72f, 0.68f), matWoodDark, true);
+            CreateCylinder("LampStem", nightStand.transform, new Vector3(0f, 0.86f, 0f), new Vector3(0.10f, 0.16f, 0.10f), matBrass, false);
+            CreateCylinder("LampShade", nightStand.transform, new Vector3(0f, 1.10f, 0f), new Vector3(0.42f, 0.20f, 0.42f), matLantern, false);
+
+            // Tall Bookshelf with colorful books & mini globe (back-center)
+            GameObject shelf = new GameObject("Prop_Bookshelf");
+            shelf.transform.SetParent(worldRoot.transform, false);
+            shelf.transform.localPosition = new Vector3(-0.25f, 0f, 3.35f);
+            CreateBox("ShelfFrame", shelf.transform, new Vector3(0f, 1.10f, 0f), new Vector3(1.65f, 2.20f, 0.52f), matWoodDark, true);
+            CreateBox("ShelfBack",  shelf.transform, new Vector3(0f, 1.10f, 0.20f), new Vector3(1.52f, 2.08f, 0.08f), matWoodHoney, false);
+            Material[] bookMats = { matAtomRed, matRugTeal, matGrassTop, matPurple, matBrass };
+            for (int r = 0; r < 3; r++)
+            {
+                float sy = 0.52f + r * 0.62f;
+                CreateBox($"Plank_{r}", shelf.transform, new Vector3(0f, sy, 0f), new Vector3(1.54f, 0.07f, 0.48f), matWoodOak, false);
+                for (int b = 0; b < 5; b++)
+                {
+                    CreateBox($"Book_{r}_{b}", shelf.transform,
+                        new Vector3(-0.52f + b * 0.24f, sy + 0.20f, -0.02f),
+                        new Vector3(0.16f, 0.32f + (b % 2) * 0.06f, 0.30f),
+                        bookMats[(r + b) % bookMats.Length], false);
+                }
+            }
+            CreateCustomMesh("MiniArmillary", shelf.transform, torusMesh, new Vector3(0.35f, 2.42f, 0f), Vector3.one * 0.24f, matBrass);
+
+            // Mito's Workbench, Study Desk, Chair, Holo-Monitor & Field Notebook (top-right)
             GameObject desk = new GameObject("Interact_MitoDesk");
             desk.transform.SetParent(worldRoot.transform, false);
-            desk.transform.localPosition = new Vector3(1.95f, 0f, 2.05f);
-            CreateBox("DeskTop", desk.transform, new Vector3(0f, 0.72f, 0f), new Vector3(1.85f, 0.12f, 0.95f), matWoodDark, false);
-            CreateBox("LegL",    desk.transform, new Vector3(-0.78f, 0.36f, 0f), new Vector3(0.14f, 0.72f, 0.82f), matWoodDark, false);
-            CreateBox("LegR",    desk.transform, new Vector3( 0.78f, 0.36f, 0f), new Vector3(0.14f, 0.72f, 0.82f), matWoodDark, false);
-            CreateBox("Journal", desk.transform, new Vector3(0f, 0.82f, -0.05f), new Vector3(0.56f, 0.07f, 0.42f), matNoteGlow, false);
+            desk.transform.localPosition = new Vector3(2.45f, 0f, 2.45f);
+            CreateBox("DeskTop",  desk.transform, new Vector3(0f, 0.82f, 0f), new Vector3(2.25f, 0.12f, 1.10f), matWoodDark, false);
+            CreateBox("DrawerL",  desk.transform, new Vector3(-0.78f, 0.42f, 0f), new Vector3(0.56f, 0.78f, 0.96f), matWoodHoney, false);
+            CreateBox("LegR",     desk.transform, new Vector3( 0.92f, 0.42f, 0f), new Vector3(0.16f, 0.78f, 0.96f), matWoodDark, false);
+            CreateBox("Monitor",  desk.transform, new Vector3(-0.55f, 1.24f, 0.22f), new Vector3(0.86f, 0.56f, 0.06f), matHoloBlue, false, Quaternion.Euler(-10f, 12f, 0f));
+            CreateBox("MonStand", desk.transform, new Vector3(-0.55f, 0.94f, 0.26f), new Vector3(0.18f, 0.16f, 0.18f), matWoodDark, false);
+            CreateBox("Journal",  desk.transform, new Vector3( 0.32f, 0.92f, -0.06f), new Vector3(0.62f, 0.08f, 0.46f), matNoteGlow, false, Quaternion.Euler(0f, -12f, 0f));
+            CreateCylinder("DeskLamp", desk.transform, new Vector3(0.86f, 1.14f, 0.25f), new Vector3(0.28f, 0.16f, 0.28f), matLantern, false);
+            // Chair tucked near desk
+            CreateBox("ChairSeat", desk.transform, new Vector3(0.25f, 0.46f, -0.82f), new Vector3(0.62f, 0.10f, 0.58f), matWoodOak, false);
+            CreateBox("ChairBack", desk.transform, new Vector3(0.25f, 0.82f, -1.08f), new Vector3(0.62f, 0.65f, 0.10f), matWoodDark, false);
             BoxCollider dCol = desk.AddComponent<BoxCollider>();
-            dCol.center = new Vector3(0f, 0.5f, 0f); dCol.size = new Vector3(1.95f, 1.0f, 1.05f);
+            dCol.center = new Vector3(0f, 0.65f, -0.15f); dCol.size = new Vector3(2.35f, 1.30f, 1.45f);
             desk.AddComponent<DialogueInteractable>().Configure(
                 "ESCRITORIO DE MITO",
                 "[A] Leer Cuaderno de Campo",
@@ -710,21 +821,46 @@ namespace Perceptron.Editor
                 {
                     "Tu cuaderno de campo ya está guardado en tu mochila ([Y] para revisarlo o guardar partida)."
                 },
-                2.3f, 1.85f, "notas_mito", 1);
+                2.65f, 2.25f, "notas_mito", 1);
+
+            // Side Display Pedestal with Miniature Floating Island Maquette + Storage Chest & Potted Plant!
+            GameObject maquette = new GameObject("Prop_IslandMaquette");
+            maquette.transform.SetParent(worldRoot.transform, false);
+            maquette.transform.localPosition = new Vector3(3.35f, 0f, -0.35f);
+            CreateCylinder("Pedestal", maquette.transform, new Vector3(0f, 0.45f, 0f), new Vector3(0.68f, 0.45f, 0.68f), matWoodDark, true);
+            GameObject miniFloating = new GameObject("MiniIsland");
+            miniFloating.transform.SetParent(maquette.transform, false);
+            miniFloating.transform.localPosition = new Vector3(0f, 1.25f, 0f);
+            miniFloating.AddComponent<AmbientSpinner>().Configure(new Vector3(0f, 28f, 0f));
+            CreateCustomMesh("MiniCliff", miniFloating.transform, icoMesh, Vector3.zero, new Vector3(0.52f, 0.38f, 0.52f), matWoodDark);
+            CreateCylinder("MiniGrass", miniFloating.transform, new Vector3(0f, 0.16f, 0f), new Vector3(0.56f, 0.06f, 0.56f), matGrassTop, false);
+
+            GameObject chest = new GameObject("Prop_StorageChest");
+            chest.transform.SetParent(worldRoot.transform, false);
+            chest.transform.localPosition = new Vector3(-3.35f, 0f, -0.85f);
+            CreateBox("ChestBody", chest.transform, new Vector3(0f, 0.34f, 0f), new Vector3(0.95f, 0.68f, 1.35f), matWoodDark, true);
+            CreateBox("ChestTrim", chest.transform, new Vector3(0.46f, 0.42f, 0f), new Vector3(0.08f, 0.18f, 0.26f), matBrass, false);
+
+            BuildIndoorPottedPlant(worldRoot.transform, new Vector3(-3.45f, 0f, -2.35f), icoMesh, matBedCoral, matBushMid);
+            BuildIndoorPottedPlant(worldRoot.transform, new Vector3( 3.45f, 0f, -2.35f), icoMesh, matBedCoral, matBushMid);
+
+            // Framed Archipelago Wall Poster on back wall
+            CreateBox("PosterFrame", worldRoot.transform, new Vector3(2.25f, 1.95f, 3.74f), new Vector3(1.55f, 0.95f, 0.08f), matWoodDark, false);
+            CreateBox("PosterMap",   worldRoot.transform, new Vector3(2.25f, 1.95f, 3.70f), new Vector3(1.38f, 0.78f, 0.06f), matRugTeal, false);
 
             // Exit Door back to Aldea Brisa
-            BuildInteriorExitDoor(worldRoot.transform, new Vector3(0f, 0f, -2.85f), matWoodDark, matPortal,
+            BuildInteriorExitDoor(worldRoot.transform, new Vector3(0f, 0f, -3.45f), matWoodDark, matPortal,
                 "[A] Salir a Aldea Brisa", "AldeaBrisa", AldeaScenePath, "from_casa_mito");
 
             Vector2[] roomPoly =
             {
-                new Vector2(-3.25f, -2.65f),
-                new Vector2( 3.25f, -2.65f),
-                new Vector2( 3.25f,  2.65f),
-                new Vector2(-3.25f,  2.65f)
+                new Vector2(-3.85f, -3.15f),
+                new Vector2( 3.85f, -3.15f),
+                new Vector2( 3.85f,  3.15f),
+                new Vector2(-3.85f,  3.15f)
             };
-            SetupIslandSystems("CASA DE MITO", roomPoly, worldRoot.transform, new Vector3(0f, 0f, -1.85f), 0f,
-                new Vector3(0f, 0.35f, 0f), 38f, 14.5f, mitoPrefab, nimboPrefab, solidBg: true, minZoom: 8.5f, maxZoom: 21.0f);
+            SetupIslandSystems("CASA DE MITO", roomPoly, worldRoot.transform, new Vector3(0f, 0f, -2.15f), 0f,
+                new Vector3(0f, 0.45f, 0f), 39f, 10.2f, mitoPrefab, nimboPrefab, solidBg: true, minZoom: 5.5f, maxZoom: 17.5f);
 
             EditorSceneManager.SaveScene(scene, InteriorCasaMitoPath);
             Debug.Log("[Perceptron] Interior_CasaMito.unity built.");
@@ -736,30 +872,61 @@ namespace Perceptron.Editor
             ConfigureFloatingIslandLighting(null);
 
             Mesh icoMesh = GetOrCreateFlatIcosahedronMesh();
-            Material matLabFloor   = GetMat("StoneLight",  "#C4BEB5", 0.08f);
+            Material matTileLight  = GetMat("LabTileLight","#D6DDD6", 0.12f);
+            Material matTileMid    = GetMat("LabTileMid",  "#BCC7BE", 0.12f);
             Material matStoneDark  = GetMat("StoneDark",   "#6F727A", 0.08f);
+            Material matDarkMetal  = GetMat("DarkMetal",   "#4A545E", 0.25f, 0.25f);
+            Material matSilver     = GetMat("SilverMetal", "#B4BFC8", 0.35f, 0.35f);
             Material matLabWall    = GetMat("LabWall",     "#DCE2D4", 0.06f);
             Material matLabGreen   = GetMat("LabGreen",    "#6AA154", 0.09f);
+            Material matLumaTeal   = GetMat("LumaTeal",    "#2A92A8", 0.10f);
             Material matHoloBlue   = GetTransparentMat("HoloScreen", new Color(0.36f, 0.88f, 1.00f, 0.62f), "#28B8E8");
             Material matOrangeGem  = GetMat("Nimbo_Orange","#F28430", 0.14f, 0f, "#4D1F05");
             Material matVioletGem  = GetMat("RoofPurple",  "#B85AB6", 0.14f);
+            Material matBlueGem    = GetMat("WindowBlue",  "#3B82F6", 0.20f);
+            Material matPotionPink = GetMat("PotionPink",  "#E356CC", 0.20f, 0f, "#A62890");
+            Material matPotionGrn  = GetMat("PotionGreen", "#5BE64C", 0.20f, 0f, "#2EA825");
             Material matPortal     = GetMat("PortalGlow",  "#8DF2FF", 0.20f, 0f, "#38C8FF");
             Material matWoodDark   = GetMat("WoodDark",    "#8B5634", 0.08f);
+            Material matBushMid    = GetMat("BushMid",     "#67A330", 0.08f);
 
             GameObject worldRoot = new GameObject("Diorama_WorldRoot");
-            BuildCutawayRoomShell(worldRoot.transform, 8.2f, 6.8f, matLabFloor, matStoneDark, matLabWall);
+            BuildDetailedRoomShell(worldRoot.transform, 9.8f, 8.2f, matTileLight, matTileMid, matStoneDark, matLabWall, matPortal, checkeredTiles: true);
 
-            // Specimen & Calibration Table (top-left)
+            // Central diagnostic floor emblem
+            CreateCylinder("Lab_FloorRingOuter", worldRoot.transform, new Vector3(0f, 0.020f, 0.1f), new Vector3(3.60f, 0.018f, 3.60f), matLumaTeal, false);
+            CreateCylinder("Lab_FloorRingInner", worldRoot.transform, new Vector3(0f, 0.026f, 0.1f), new Vector3(3.05f, 0.018f, 3.05f), matTileLight, false);
+
+            // Root-Network Server / Telemetry Racks (back-left corner)
+            for (int r = 0; r < 2; r++)
+            {
+                GameObject rack = new GameObject($"Prop_TelemetryRack_{r + 1}");
+                rack.transform.SetParent(worldRoot.transform, false);
+                rack.transform.localPosition = new Vector3(-4.15f, 0f, 2.65f - r * 1.45f);
+                CreateBox("Cabinet", rack.transform, new Vector3(0f, 1.15f, 0f), new Vector3(0.86f, 2.30f, 1.18f), matDarkMetal, true);
+                for (int led = 0; led < 4; led++)
+                {
+                    Material ledMat = (led + r) % 2 == 0 ? matPortal : matPotionGrn;
+                    CreateBox($"LED_{led}", rack.transform, new Vector3(0.44f, 0.65f + led * 0.42f, 0f), new Vector3(0.04f, 0.12f, 0.82f), ledMat, false);
+                }
+            }
+
+            // Specimen & Crystal Calibration Bench with Microscope & Glowing Flasks (back-center-left)
             GameObject bench = new GameObject("Interact_CalibrationBench");
             bench.transform.SetParent(worldRoot.transform, false);
-            bench.transform.localPosition = new Vector3(-1.95f, 0f, 1.85f);
-            CreateBox("Table", bench.transform, new Vector3(0f, 0.46f, 0f), new Vector3(2.35f, 0.86f, 1.05f), matStoneDark, false);
-            CreateBox("Mat",   bench.transform, new Vector3(0f, 0.91f, 0f), new Vector3(2.15f, 0.05f, 0.85f), matLabGreen, false);
-            CreateCustomMesh("Gem_O1", bench.transform, icoMesh, new Vector3(-0.55f, 1.12f, 0f), Vector3.one * 0.22f, matOrangeGem);
-            CreateCustomMesh("Gem_V1", bench.transform, icoMesh, new Vector3( 0.05f, 1.12f, 0f), Vector3.one * 0.22f, matVioletGem);
-            CreateCustomMesh("Gem_O2", bench.transform, icoMesh, new Vector3( 0.60f, 1.12f, 0f), Vector3.one * 0.22f, matOrangeGem);
+            bench.transform.localPosition = new Vector3(-1.35f, 0f, 2.35f);
+            CreateBox("Table", bench.transform, new Vector3(0f, 0.48f, 0f), new Vector3(2.65f, 0.92f, 1.15f), matStoneDark, false);
+            CreateBox("Mat",   bench.transform, new Vector3(0f, 0.96f, 0f), new Vector3(2.45f, 0.05f, 0.95f), matLabGreen, false);
+            CreateCustomMesh("Gem_O1", bench.transform, icoMesh, new Vector3(-0.75f, 1.18f, -0.05f), Vector3.one * 0.26f, matOrangeGem);
+            CreateCustomMesh("Gem_B1", bench.transform, icoMesh, new Vector3(-0.25f, 1.18f,  0.12f), Vector3.one * 0.24f, matBlueGem);
+            CreateCustomMesh("Gem_V1", bench.transform, icoMesh, new Vector3( 0.22f, 1.18f, -0.05f), Vector3.one * 0.24f, matVioletGem);
+            // Microscope & reagent flasks
+            CreateCylinder("ScopeBase", bench.transform, new Vector3(0.82f, 1.04f, 0.10f), new Vector3(0.32f, 0.06f, 0.32f), matSilver, false);
+            CreateCylinder("ScopeTube", bench.transform, new Vector3(0.82f, 1.28f, 0.06f), new Vector3(0.10f, 0.24f, 0.10f), matDarkMetal, false, Quaternion.Euler(22f, 0f, 0f));
+            CreateCylinder("VialPink",  bench.transform, new Vector3(-1.05f, 1.12f, 0.24f), new Vector3(0.16f, 0.16f, 0.16f), matPotionPink, false);
+            CreateCylinder("VialGreen", bench.transform, new Vector3(-0.82f, 1.14f, 0.28f), new Vector3(0.16f, 0.18f, 0.16f), matPotionGrn, false);
             BoxCollider bCol = bench.AddComponent<BoxCollider>();
-            bCol.center = new Vector3(0f, 0.55f, 0f); bCol.size = new Vector3(2.40f, 1.10f, 1.15f);
+            bCol.center = new Vector3(0f, 0.62f, 0f); bCol.size = new Vector3(2.70f, 1.25f, 1.25f);
             bench.AddComponent<DialogueInteractable>().Configure(
                 "MESA DE CALIBRACIÓN DE LUMA",
                 "[A] Examinar Muestras de Datos",
@@ -774,32 +941,52 @@ namespace Perceptron.Editor
                 {
                     "Muestras de referencia: los cristales naranjas representan lecturas limpias de Aldea Brisa; los azules y violetas son ruido de tormenta."
                 },
-                2.5f, 1.95f, "muestra_luma", 1);
+                2.75f, 2.25f, "muestra_luma", 1);
 
-            // Practice STEAM Simulator Terminal (top-right)
+            // Back-Wall Data Scatter-Plot Whiteboard (Clean Orange Cluster vs Blue/Violet Noise)
+            GameObject board = new GameObject("Prop_DataScatterBoard");
+            board.transform.SetParent(worldRoot.transform, false);
+            board.transform.localPosition = new Vector3(0.25f, 1.95f, 3.92f);
+            CreateBox("Frame",  board.transform, Vector3.zero, new Vector3(2.45f, 1.25f, 0.08f), matDarkMetal, false);
+            CreateBox("Canvas", board.transform, new Vector3(0f, 0f, -0.03f), new Vector3(2.28f, 1.08f, 0.05f), matTileLight, false);
+            CreateBox("Divider",board.transform, new Vector3(0.05f, 0f, -0.06f), new Vector3(0.05f, 0.96f, 0.04f), matLumaTeal, false, Quaternion.Euler(0f, 0f, 18f));
+            CreateSphere("Pt_O1", board.transform, new Vector3(-0.65f,  0.22f, -0.07f), Vector3.one * 0.14f, matOrangeGem);
+            CreateSphere("Pt_O2", board.transform, new Vector3(-0.42f, -0.12f, -0.07f), Vector3.one * 0.14f, matOrangeGem);
+            CreateSphere("Pt_O3", board.transform, new Vector3(-0.78f, -0.20f, -0.07f), Vector3.one * 0.14f, matOrangeGem);
+            CreateSphere("Pt_B1", board.transform, new Vector3( 0.58f,  0.25f, -0.07f), Vector3.one * 0.14f, matBlueGem);
+            CreateSphere("Pt_V1", board.transform, new Vector3( 0.78f, -0.18f, -0.07f), Vector3.one * 0.14f, matVioletGem);
+
+            // Practice Dual-Screen STEAM Simulator Console (top-right)
             GameObject sim = new GameObject("Terminal_LabSimulator");
             sim.transform.SetParent(worldRoot.transform, false);
-            sim.transform.localPosition = new Vector3(2.15f, 0f, 1.85f);
-            CreateBox("Sim_Base",   sim.transform, new Vector3(0f, 0.45f, 0f), new Vector3(1.1f, 0.9f, 0.8f), matStoneDark, false);
-            GameObject simScreen = CreateBox("Sim_Screen", sim.transform, new Vector3(0f, 1.15f, 0f), new Vector3(1.2f, 0.72f, 0.18f), matHoloBlue, false);
+            sim.transform.localPosition = new Vector3(2.55f, 0f, 2.35f);
+            CreateBox("Sim_Base",   sim.transform, new Vector3(0f, 0.54f, 0f), new Vector3(1.45f, 1.02f, 0.92f), matStoneDark, false);
+            CreateBox("Sim_Keys",   sim.transform, new Vector3(0f, 1.06f, 0.28f), new Vector3(1.18f, 0.08f, 0.36f), matPortal, false, Quaternion.Euler(16f, 0f, 0f));
+            GameObject simScreen = CreateBox("Sim_Screen", sim.transform, new Vector3(0f, 1.48f, -0.06f), new Vector3(1.52f, 0.88f, 0.14f), matHoloBlue, false, Quaternion.Euler(-8f, 0f, 0f));
+            CreateCylinder("StoolSeat", sim.transform, new Vector3(0f, 0.52f, -0.92f), new Vector3(0.56f, 0.08f, 0.56f), matLumaTeal, false);
+            CreateCylinder("StoolStem", sim.transform, new Vector3(0f, 0.26f, -0.92f), new Vector3(0.12f, 0.26f, 0.12f), matSilver, false);
             BoxCollider sCol = sim.AddComponent<BoxCollider>();
-            sCol.center = new Vector3(0f, 0.8f, 0f); sCol.size = new Vector3(1.25f, 1.6f, 0.9f);
+            sCol.center = new Vector3(0f, 0.85f, -0.15f); sCol.size = new Vector3(1.55f, 1.70f, 1.35f);
             sim.AddComponent<SteamTerminalInteractable>().Configure(
-                nimboChallenge, simScreen.GetComponent<Renderer>(), matHoloBlue, matHoloBlue, practiceMode: true, radius: 2.5f, promptHeight: 2.15f);
+                nimboChallenge, simScreen.GetComponent<Renderer>(), matHoloBlue, matHoloBlue, practiceMode: true, radius: 2.75f, promptHeight: 2.35f);
+
+            // Side Bio-Specimens & Counter
+            BuildIndoorPottedPlant(worldRoot.transform, new Vector3(-3.95f, 0f, -2.55f), icoMesh, matLabGreen, matBushMid);
+            BuildIndoorPottedPlant(worldRoot.transform, new Vector3( 3.95f, 0f, -2.55f), icoMesh, matLabGreen, matBushMid);
 
             // Exit Door back to Aldea Brisa
-            BuildInteriorExitDoor(worldRoot.transform, new Vector3(0f, 0f, -3.05f), matWoodDark, matPortal,
+            BuildInteriorExitDoor(worldRoot.transform, new Vector3(0f, 0f, -3.65f), matWoodDark, matPortal,
                 "[A] Salir a Aldea Brisa", "AldeaBrisa", AldeaScenePath, "from_lab_luma");
 
             Vector2[] roomPoly =
             {
-                new Vector2(-3.55f, -2.85f),
-                new Vector2( 3.55f, -2.85f),
-                new Vector2( 3.55f,  2.85f),
-                new Vector2(-3.55f,  2.85f)
+                new Vector2(-4.15f, -3.35f),
+                new Vector2( 4.15f, -3.35f),
+                new Vector2( 4.15f,  3.35f),
+                new Vector2(-4.15f,  3.35f)
             };
-            SetupIslandSystems("LABORATORIO DE DRA. LUMA", roomPoly, worldRoot.transform, new Vector3(0f, 0f, -1.95f), 0f,
-                new Vector3(0f, 0.35f, 0f), 38f, 15.2f, mitoPrefab, nimboPrefab, solidBg: true, minZoom: 8.5f, maxZoom: 22.0f);
+            SetupIslandSystems("LABORATORIO DE DRA. LUMA", roomPoly, worldRoot.transform, new Vector3(0f, 0f, -2.25f), 0f,
+                new Vector3(0f, 0.45f, 0f), 39f, 10.8f, mitoPrefab, nimboPrefab, solidBg: true, minZoom: 5.5f, maxZoom: 18.0f);
 
             EditorSceneManager.SaveScene(scene, InteriorLabLumaPath);
             Debug.Log("[Perceptron] Interior_LabLuma.unity built.");
@@ -824,6 +1011,7 @@ namespace Perceptron.Editor
             GameObject nimboPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabsFolder + "/Prefab_Agent_Nimbo.prefab") ?? BuildProvisionalNimboPrefab();
             GameObject[] treePrefabs = ImportAndBuildTreePrefabs();
             GameObject[] cloudPrefabs = ImportAndBuildCloudPrefabs();
+            Mesh icoMesh = GetOrCreateFlatIcosahedronMesh();
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             ConfigureFloatingIslandLighting(skyMat);
@@ -850,6 +1038,8 @@ namespace Perceptron.Editor
             CreateCustomMesh("Island_CliffMid",   islandRoot.transform, cliffMid,   Vector3.zero, Vector3.one, matMid);
             CreateCustomMesh("Island_CliffDeep",  islandRoot.transform, cliffDeep,  Vector3.zero, Vector3.one, matDeep);
 
+            BuildMeadowGroundDetails(worldRoot.transform, icoMesh, isPlaza: false);
+
             float portalR = Mathf.Max(4.2f, config.islandRadiusMeters - 2.6f);
             if (config.connectNorth)
                 BuildPortalAndBridge(worldRoot.transform, new Vector3(0f, 0f, portalR), 0f, matStoneL, matStoneD, matGlow, matWoodD, matWoodL, "[A] Viajar a Plaza de la Ciencia", "PlazaDeLaCiencia", PlazaScenePath);
@@ -874,7 +1064,7 @@ namespace Perceptron.Editor
             SetupIslandSystems(
                 string.IsNullOrWhiteSpace(config.displayNameSpanish) ? safeSceneName.ToUpperInvariant() : config.displayNameSpanish,
                 walkablePoly, worldRoot.transform, Vector3.zero, 0f,
-                new Vector3(0f, -2.0f, 0f), 35f, Mathf.Clamp(config.islandRadiusMeters * 2.75f, 18f, 28f),
+                new Vector3(0f, -0.85f, 0f), 37f, Mathf.Clamp(config.islandRadiusMeters * 1.78f, 13.5f, 20f),
                 mitoPrefab, nimboPrefab);
 
             EditorSceneManager.SaveScene(scene, scenePath);
@@ -918,7 +1108,7 @@ namespace Perceptron.Editor
             string displayName, Vector2[] walkablePoly, Transform worldRoot,
             Vector3 spawnPos, float spawnYaw, Vector3 camFocus, float camPitch, float camDist,
             GameObject mitoPrefab, GameObject nimboPrefab,
-            bool solidBg = false, float minZoom = 10.5f, float maxZoom = 30.0f)
+            bool solidBg = false, float minZoom = 6.5f, float maxZoom = 28.0f)
         {
             GameObject anchorGo = new GameObject("DioramaCameraRig_Anchor");
             DioramaCameraRig anchor = anchorGo.AddComponent<DioramaCameraRig>();
@@ -942,7 +1132,7 @@ namespace Perceptron.Editor
             {
                 GameObject follower = (GameObject)PrefabUtility.InstantiatePrefab(nimboPrefab, worldRoot);
                 follower.name = "Follower_Nimbo";
-                follower.transform.localPosition = spawnPos + new Vector3(-0.95f, 0.85f, -0.7f);
+                follower.transform.localPosition = spawnPos + new Vector3(-1.25f, 1.20f, -0.95f);
                 follower.AddComponent<AgentFollowerController>().Configure(AgentId.Nimbo, mito.transform);
             }
 
@@ -966,24 +1156,76 @@ namespace Perceptron.Editor
             door.transform.SetParent(parent, false);
             door.transform.localPosition = pos;
             door.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
-            CreateBox("DoorMat", door.transform, new Vector3(0f, 0.03f, 0f), new Vector3(1.15f, 0.04f, 0.85f), stepMat, false);
+            Material trimMat = GetMat("WoodDark", "#8B5634", 0.08f);
+            CreateBox("DoorBorder", door.transform, new Vector3(0f, 0.024f, 0f), new Vector3(1.50f, 0.036f, 1.05f), trimMat, false);
+            CreateBox("DoorMat",    door.transform, new Vector3(0f, 0.042f, 0f), new Vector3(1.26f, 0.038f, 0.85f), stepMat, false);
             BoxCollider col = door.AddComponent<BoxCollider>();
             col.isTrigger = true;
-            col.center = new Vector3(0f, 0.5f, 0f);
-            col.size = new Vector3(1.2f, 1.0f, 0.9f);
-            door.AddComponent<PortalInteractable>().Configure(prompt, targetSceneName, targetScenePath, targetSpawnId, 2.15f, 1.85f, flagOnEnter: flagOnEnter);
+            col.center = new Vector3(0f, 0.65f, 0f);
+            col.size = new Vector3(1.45f, 1.3f, 1.05f);
+            door.AddComponent<PortalInteractable>().Configure(prompt, targetSceneName, targetScenePath, targetSpawnId, 2.45f, 2.25f, flagOnEnter: flagOnEnter);
         }
 
-        private static void BuildCutawayRoomShell(Transform parent, float width, float depth, Material floorMat, Material trimMat, Material wallMat)
+        private static void BuildDetailedRoomShell(
+            Transform parent, float width, float depth,
+            Material floorPrimary, Material floorSecondary, Material trimMat, Material wallMat, Material windowGlowMat,
+            bool checkeredTiles)
         {
             GameObject room = new GameObject("Interior_CutawayShell");
             room.transform.SetParent(parent, false);
-            CreateBox("Floor_Slab", room.transform, new Vector3(0f, -0.14f, 0f), new Vector3(width, 0.28f, depth), floorMat, false);
-            CreateBox("Floor_Base", room.transform, new Vector3(0f, -0.36f, 0f), new Vector3(width + 0.35f, 0.22f, depth + 0.35f), trimMat, false);
-            // Back wall (+Z) and Left wall (-X) cutaway so 3/4 camera looks straight inside cleanly
-            CreateBox("Wall_Back",  room.transform, new Vector3(0f, 1.15f, depth * 0.5f + 0.12f), new Vector3(width + 0.24f, 2.30f, 0.24f), wallMat, true);
-            CreateBox("Wall_Left",  room.transform, new Vector3(-width * 0.5f - 0.12f, 1.15f, 0f), new Vector3(0.24f, 2.30f, depth), wallMat, true);
-            CreateBox("Trim_Right", room.transform, new Vector3( width * 0.5f + 0.08f, 0.16f, 0f), new Vector3(0.16f, 0.32f, depth), trimMat, true);
+            CreateBox("Floor_SubBase", room.transform, new Vector3(0f, -0.26f, 0f), new Vector3(width + 0.45f, 0.36f, depth + 0.45f), trimMat, false);
+            CreateBox("Floor_Core",    room.transform, new Vector3(0f, -0.06f, 0f), new Vector3(width, 0.12f, depth), floorPrimary, false);
+
+            // Detailed Plank or Checkered Tile surface!
+            if (checkeredTiles)
+            {
+                int cols = 6, rows = 5;
+                float cw = (width - 0.3f) / cols, cd = (depth - 0.3f) / rows;
+                for (int r = 0; r < rows; r++)
+                {
+                    for (int c = 0; c < cols; c++)
+                    {
+                        float x = -width * 0.5f + 0.15f + (c + 0.5f) * cw;
+                        float z = -depth * 0.5f + 0.15f + (r + 0.5f) * cd;
+                        Material tm = (r + c) % 2 == 0 ? floorPrimary : floorSecondary;
+                        CreateBox($"Tile_{r}_{c}", room.transform, new Vector3(x, 0.008f, z), new Vector3(cw * 0.96f, 0.014f, cd * 0.96f), tm, false);
+                    }
+                }
+            }
+            else
+            {
+                int planks = 12;
+                float pw = (width - 0.2f) / planks;
+                for (int i = 0; i < planks; i++)
+                {
+                    float x = -width * 0.5f + 0.1f + (i + 0.5f) * pw;
+                    Material pm = i % 2 == 0 ? floorPrimary : floorSecondary;
+                    CreateBox($"Plank_{i}", room.transform, new Vector3(x, 0.008f, 0f), new Vector3(pw * 0.95f, 0.015f, depth - 0.2f), pm, false);
+                }
+            }
+
+            float wallH = 2.85f;
+            // Back wall (+Z) & Left wall (-X) cutaway with wainscoting, crown molding, corner pillar & glowing windows!
+            CreateBox("Wall_Back",       room.transform, new Vector3(0f, wallH * 0.5f, depth * 0.5f + 0.12f), new Vector3(width + 0.28f, wallH, 0.24f), wallMat, true);
+            CreateBox("Wainscot_Back",   room.transform, new Vector3(0f, 0.36f, depth * 0.5f - 0.01f), new Vector3(width, 0.72f, 0.06f), trimMat, false);
+            CreateBox("Crown_Back",      room.transform, new Vector3(0f, wallH - 0.08f, depth * 0.5f - 0.02f), new Vector3(width + 0.28f, 0.16f, 0.28f), trimMat, false);
+
+            CreateBox("Wall_Left",       room.transform, new Vector3(-width * 0.5f - 0.12f, wallH * 0.5f, 0f), new Vector3(0.24f, wallH, depth), wallMat, true);
+            CreateBox("Wainscot_Left",   room.transform, new Vector3(-width * 0.5f + 0.01f, 0.36f, 0f), new Vector3(0.06f, 0.72f, depth), trimMat, false);
+            CreateBox("Crown_Left",      room.transform, new Vector3(-width * 0.5f + 0.02f, wallH - 0.08f, 0f), new Vector3(0.28f, 0.16f, depth), trimMat, false);
+
+            CreateBox("Pillar_CornerNW", room.transform, new Vector3(-width * 0.5f - 0.04f, wallH * 0.5f, depth * 0.5f + 0.04f), new Vector3(0.36f, wallH + 0.12f, 0.36f), trimMat, false);
+            CreateBox("Trim_Right",      room.transform, new Vector3( width * 0.5f + 0.08f, 0.18f, 0f), new Vector3(0.18f, 0.36f, depth), trimMat, true);
+            CreateBox("Trim_Front",      room.transform, new Vector3(0f, 0.12f, -depth * 0.5f - 0.08f), new Vector3(width + 0.32f, 0.24f, 0.16f), trimMat, false);
+
+            // Glowing Window on Left Wall
+            GameObject winL = new GameObject("Window_LeftWall");
+            winL.transform.SetParent(room.transform, false);
+            winL.transform.localPosition = new Vector3(-width * 0.5f + 0.03f, 1.75f, 0.35f);
+            CreateBox("Frame",   winL.transform, Vector3.zero, new Vector3(0.08f, 1.10f, 1.55f), trimMat, false);
+            CreateBox("Glass",   winL.transform, new Vector3(0.02f, 0f, 0f), new Vector3(0.05f, 0.92f, 1.36f), windowGlowMat, false);
+            CreateBox("MullionV",winL.transform, new Vector3(0.04f, 0f, 0f), new Vector3(0.05f, 0.94f, 0.08f), trimMat, false);
+            CreateBox("MullionH",winL.transform, new Vector3(0.04f, 0f, 0f), new Vector3(0.05f, 0.08f, 1.38f), trimMat, false);
         }
 
         private static void BuildInteriorExitDoor(
@@ -993,13 +1235,167 @@ namespace Perceptron.Editor
             GameObject exit = new GameObject("Door_ExitToIsland");
             exit.transform.SetParent(parent, false);
             exit.transform.localPosition = pos;
-            CreateBox("ExitMat",  exit.transform, new Vector3(0f, 0.03f, 0f), new Vector3(1.55f, 0.05f, 0.85f), frameMat, false);
-            CreateBox("ExitGlow", exit.transform, new Vector3(0f, 0.06f, -0.25f), new Vector3(1.25f, 0.04f, 0.22f), matGlow, false);
+            CreateBox("ExitMat",   exit.transform, new Vector3(0f, 0.03f, 0f), new Vector3(1.85f, 0.05f, 1.05f), frameMat, false);
+            CreateBox("ExitGlow",  exit.transform, new Vector3(0f, 0.065f, -0.26f), new Vector3(1.48f, 0.04f, 0.28f), matGlow, false);
+            CreateBox("Threshold", exit.transform, new Vector3(-0.96f, 0.28f, -0.35f), new Vector3(0.22f, 0.56f, 0.22f), frameMat, false);
+            CreateBox("ThreshR",   exit.transform, new Vector3( 0.96f, 0.28f, -0.35f), new Vector3(0.22f, 0.56f, 0.22f), frameMat, false);
             BoxCollider col = exit.AddComponent<BoxCollider>();
             col.isTrigger = true;
-            col.center = new Vector3(0f, 0.5f, 0f);
-            col.size = new Vector3(1.6f, 1.0f, 0.9f);
-            exit.AddComponent<PortalInteractable>().Configure(prompt, targetSceneName, targetScenePath, targetSpawnId, 2.15f, 1.65f);
+            col.center = new Vector3(0f, 0.65f, 0f);
+            col.size = new Vector3(1.85f, 1.3f, 1.1f);
+            exit.AddComponent<PortalInteractable>().Configure(prompt, targetSceneName, targetScenePath, targetSpawnId, 2.45f, 2.05f);
+        }
+
+        private static void BuildIndoorPottedPlant(Transform parent, Vector3 pos, Mesh icoMesh, Material potMat, Material leafMat)
+        {
+            GameObject p = new GameObject("Prop_PottedPlant");
+            p.transform.SetParent(parent, false);
+            p.transform.localPosition = pos;
+            CreateCylinder("Pot", p.transform, new Vector3(0f, 0.26f, 0f), new Vector3(0.52f, 0.26f, 0.52f), potMat, true);
+            CreateCustomMesh("Foliage_1", p.transform, icoMesh, new Vector3(0f, 0.72f, 0f), new Vector3(0.56f, 0.48f, 0.56f), leafMat);
+            CreateCustomMesh("Foliage_2", p.transform, icoMesh, new Vector3(0.14f, 0.98f, -0.06f), new Vector3(0.36f, 0.34f, 0.36f), leafMat);
+        }
+
+        private static void BuildMeadowGroundDetails(Transform parent, Mesh icoMesh, bool isPlaza)
+        {
+            GameObject groundDecor = new GameObject("Ground_MeadowDetails");
+            groundDecor.transform.SetParent(parent, false);
+
+            Material matLush    = GetMat("GrassLush",   "#86C232", 0.08f);
+            Material matSunlit  = GetMat("GrassSunlit", "#B9E34E", 0.08f);
+            Material matCoral   = GetMat("RoofCoral",   "#E87643", 0.10f);
+            Material matYellow  = GetMat("LanternGlow", "#FFBE48", 0.15f);
+            Material matPink    = GetMat("PotionPink",  "#E356CC", 0.14f);
+            Material matCyan    = GetMat("WaterCyan",   "#36D6FF", 0.14f);
+
+            // Soft layered organic grass patches (break up flat green polygon with zero extra colliders!)
+            (Vector3 pos, float sx, float sz, float yaw, bool sunlit)[] patches = isPlaza
+                ? new[]
+                {
+                    (new Vector3(-4.8f, 0.009f, -4.1f), 2.8f, 2.1f,  25f, false),
+                    (new Vector3( 4.6f, 0.009f,  2.8f), 2.5f, 1.9f, -30f, true),
+                    (new Vector3(-3.6f, 0.010f,  5.2f), 2.6f, 2.0f,  15f, true),
+                    (new Vector3( 1.9f, 0.009f, -5.8f), 2.9f, 2.1f, -18f, false),
+                    (new Vector3(-6.2f, 0.010f,  0.4f), 2.2f, 2.6f,  42f, false)
+                }
+                : new[]
+                {
+                    (new Vector3(-4.6f, 0.009f, -2.6f), 3.1f, 2.4f,  18f, false),
+                    (new Vector3(-3.4f, 0.010f,  3.6f), 2.8f, 2.1f, -28f, true),
+                    (new Vector3( 3.9f, 0.009f,  2.8f), 3.0f, 2.3f,  35f, true),
+                    (new Vector3( 3.4f, 0.010f, -4.6f), 2.7f, 2.0f, -15f, false),
+                    (new Vector3(-1.9f, 0.009f, -4.9f), 2.5f, 1.9f,  40f, true),
+                    (new Vector3( 5.2f, 0.010f, -0.4f), 2.3f, 2.5f, -38f, false)
+                };
+
+            for (int i = 0; i < patches.Length; i++)
+            {
+                var p = patches[i];
+                GameObject patch = CreateCylinder($"GrassPatch_{i + 1}", groundDecor.transform, p.pos,
+                    new Vector3(p.sx, 0.008f, p.sz), p.sunlit ? matSunlit : matLush, false, Quaternion.Euler(0f, p.yaw, 0f));
+            }
+
+            // Wildflower clusters dotting the meadow
+            Material[] petals = { matCoral, matYellow, matPink, matCyan };
+            Vector3[] flowerSpots = isPlaza
+                ? new[] { new Vector3(-3.9f,0,-3.4f), new Vector3(-5.1f,0,2.8f), new Vector3(4.4f,0,3.2f), new Vector3(2.2f,0,-5.3f), new Vector3(-1.2f,0,5.6f) }
+                : new[] { new Vector3(-3.2f,0,-2.1f), new Vector3(-4.9f,0,1.6f), new Vector3(2.9f,0,3.4f), new Vector3(4.4f,0,-1.1f), new Vector3(-1.6f,0,-4.2f), new Vector3(1.8f,0,4.5f), new Vector3(-3.4f,0,4.8f) };
+
+            for (int i = 0; i < flowerSpots.Length; i++)
+            {
+                GameObject tuft = new GameObject($"Wildflowers_{i + 1}");
+                tuft.transform.SetParent(groundDecor.transform, false);
+                tuft.transform.localPosition = flowerSpots[i];
+                CreateCustomMesh("Leaves", tuft.transform, icoMesh, new Vector3(0f, 0.06f, 0f), new Vector3(0.42f, 0.12f, 0.42f), matLush);
+                for (int b = 0; b < 3; b++)
+                {
+                    float a = (b * 120f + i * 25f) * Mathf.Deg2Rad;
+                    CreateSphere($"Bloom_{b}", tuft.transform,
+                        new Vector3(Mathf.Cos(a) * 0.14f, 0.15f, Mathf.Sin(a) * 0.14f),
+                        Vector3.one * 0.11f, petals[(i + b) % petals.Length]);
+                }
+            }
+        }
+
+        private static void BuildCobblestoneTrail(Transform parent, Vector3 from, Vector3 to, int count, Material stoneA, Material stoneB)
+        {
+            GameObject trail = new GameObject("Cobblestone_Trail");
+            trail.transform.SetParent(parent, false);
+            for (int i = 0; i < count; i++)
+            {
+                float t = count > 1 ? i / (float)(count - 1) : 0.5f;
+                Vector3 p = Vector3.Lerp(from, to, t);
+                float sideOffset = (i % 2 == 0 ? 1f : -1f) * 0.14f;
+                Vector3 perp = Vector3.Cross((to - from).normalized, Vector3.up) * sideOffset;
+                CreateCylinder($"Stone_{i}", trail.transform,
+                    new Vector3(p.x + perp.x, 0.032f, p.z + perp.z),
+                    new Vector3(0.58f, 0.022f, 0.46f),
+                    i % 2 == 0 ? stoneA : stoneB,
+                    false,
+                    Quaternion.Euler(0f, i * 37f, 0f));
+            }
+        }
+
+        private static void BuildLanternPost(Transform parent, Vector3 pos, float yaw, Material woodMat, Material metalMat, Material glowMat)
+        {
+            GameObject post = new GameObject("Prop_LanternPost");
+            post.transform.SetParent(parent, false);
+            post.transform.localPosition = pos;
+            post.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            CreateCylinder("Base", post.transform, new Vector3(0f, 0.10f, 0f), new Vector3(0.38f, 0.10f, 0.38f), metalMat, false);
+            CreateBox("Pole",      post.transform, new Vector3(0f, 1.15f, 0f), new Vector3(0.16f, 2.15f, 0.16f), woodMat, false);
+            CreateBox("Arm",       post.transform, new Vector3(0f, 2.12f, 0.28f), new Vector3(0.12f, 0.12f, 0.68f), woodMat, false);
+            CreateBox("LanternCap",post.transform, new Vector3(0f, 1.98f, 0.52f), new Vector3(0.34f, 0.08f, 0.34f), metalMat, false);
+            CreateBox("LanternLamp",post.transform,new Vector3(0f, 1.78f, 0.52f), new Vector3(0.26f, 0.32f, 0.26f), glowMat, false);
+            CapsuleCollider col = post.AddComponent<CapsuleCollider>();
+            col.center = new Vector3(0f, 1.0f, 0f); col.radius = 0.22f; col.height = 2.0f;
+        }
+
+        private static void BuildWoodenFence(Transform parent, Vector3 pos, float yaw, int segments, Material woodMat)
+        {
+            GameObject fence = new GameObject("Prop_WoodenFence");
+            fence.transform.SetParent(parent, false);
+            fence.transform.localPosition = pos;
+            fence.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            float segLen = 1.25f;
+            float totalLen = segments * segLen;
+            for (int i = 0; i <= segments; i++)
+            {
+                float x = -totalLen * 0.5f + i * segLen;
+                CreateBox($"Post_{i}", fence.transform, new Vector3(x, 0.42f, 0f), new Vector3(0.14f, 0.84f, 0.14f), woodMat, false);
+            }
+            CreateBox("RailTop", fence.transform, new Vector3(0f, 0.64f, 0f), new Vector3(totalLen + 0.12f, 0.09f, 0.08f), woodMat, false);
+            CreateBox("RailBot", fence.transform, new Vector3(0f, 0.32f, 0f), new Vector3(totalLen + 0.12f, 0.09f, 0.08f), woodMat, false);
+            BoxCollider col = fence.AddComponent<BoxCollider>();
+            col.center = new Vector3(0f, 0.45f, 0f); col.size = new Vector3(totalLen + 0.20f, 0.90f, 0.24f);
+        }
+
+        private static void BuildFlowerPlanter(Transform parent, Vector3 pos, float yaw, Material woodMat, Material leafMat, Material bloomA, Material bloomB)
+        {
+            GameObject planter = new GameObject("Prop_FlowerPlanter");
+            planter.transform.SetParent(parent, false);
+            planter.transform.localPosition = pos;
+            planter.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            CreateBox("Trough", planter.transform, new Vector3(0f, 0.22f, 0f), new Vector3(1.35f, 0.44f, 0.58f), woodMat, true);
+            CreateBox("Hedge",  planter.transform, new Vector3(0f, 0.50f, 0f), new Vector3(1.18f, 0.24f, 0.44f), leafMat, false);
+            for (int i = -1; i <= 1; i++)
+            {
+                CreateSphere($"Flower_{i}", planter.transform, new Vector3(i * 0.36f, 0.66f, 0f), Vector3.one * 0.16f, i % 2 == 0 ? bloomA : bloomB);
+            }
+        }
+
+        private static void BuildCrateAndBarrelSet(Transform parent, Vector3 pos, float yaw, Material woodLight, Material woodDark, Material metalBand)
+        {
+            GameObject grp = new GameObject("Prop_CratesAndBarrel");
+            grp.transform.SetParent(parent, false);
+            grp.transform.localPosition = pos;
+            grp.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            CreateBox("Crate_Main",  grp.transform, new Vector3(-0.32f, 0.32f, 0f), new Vector3(0.64f, 0.64f, 0.64f), woodLight, false);
+            CreateBox("Crate_Small", grp.transform, new Vector3(-0.26f, 0.84f, -0.04f), new Vector3(0.44f, 0.42f, 0.44f), woodDark, false, Quaternion.Euler(0f, 18f, 0f));
+            CreateCylinder("Barrel", grp.transform, new Vector3( 0.36f, 0.38f, 0.12f), new Vector3(0.54f, 0.38f, 0.54f), woodDark, false);
+            CreateCylinder("Band",   grp.transform, new Vector3( 0.36f, 0.46f, 0.12f), new Vector3(0.56f, 0.05f, 0.56f), metalBand, false);
+            BoxCollider col = grp.AddComponent<BoxCollider>();
+            col.center = new Vector3(0f, 0.45f, 0.05f); col.size = new Vector3(1.35f, 0.95f, 0.85f);
         }
 
         private static void BuildScannableCrystalCluster(
@@ -1009,8 +1405,9 @@ namespace Perceptron.Editor
             GameObject root = new GameObject(name);
             root.transform.SetParent(parent, false);
             root.transform.localPosition = pos;
-            CreateCustomMesh("Crystal_Base", root.transform, icoMesh, new Vector3(-0.18f, 0.16f, 0.08f), new Vector3(0.24f, 0.28f, 0.24f), dormantMat);
-            GameObject mainGem = CreateCustomMesh("Crystal_Core", root.transform, icoMesh, new Vector3(0.05f, 0.28f, -0.04f), new Vector3(0.28f, 0.44f, 0.28f), dormantMat);
+            CreateCylinder("StoneRing", root.transform, new Vector3(0f, 0.04f, 0f), new Vector3(0.92f, 0.04f, 0.92f), dormantMat, false);
+            CreateCustomMesh("Crystal_Base", root.transform, icoMesh, new Vector3(-0.22f, 0.22f, 0.10f), new Vector3(0.32f, 0.38f, 0.32f), dormantMat);
+            GameObject mainGem = CreateCustomMesh("Crystal_Core", root.transform, icoMesh, new Vector3(0.06f, 0.38f, -0.04f), new Vector3(0.38f, 0.60f, 0.38f), dormantMat);
             mainGem.transform.localRotation = Quaternion.Euler(14f, 28f, -10f);
             root.AddComponent<ScannableDataNode>().Configure(
                 flagId, "cristal_brisa", 2, 15, discoveryMsg, mainGem.GetComponent<Renderer>(), dormantMat, activeMat);
@@ -1044,13 +1441,17 @@ namespace Perceptron.Editor
         {
             GameObject root = new GameObject("Plaza_Paths");
             root.transform.SetParent(parent, false);
-            CreateCylinder("CentralPlaza_Trim", root.transform, new Vector3(0f, 0.015f, 0.25f), new Vector3(7.15f, 0.025f, 7.15f), stoneMid, false);
-            CreateCylinder("CentralPlaza_Disk", root.transform, new Vector3(0f, 0.026f, 0.25f), new Vector3(6.75f, 0.025f, 6.75f), stoneLight, false);
-            CreateBox("Path_ToObservatory", root.transform, new Vector3(-2.15f, 0.024f, 1.95f), new Vector3(1.55f, 0.024f, 3.60f), stoneLight, false, Quaternion.Euler(0f, -45f, 0f));
-            CreateBox("Path_ToWorkshop",    root.transform, new Vector3( 1.35f, 0.024f, 2.55f), new Vector3(1.55f, 0.024f, 3.60f), stoneLight, false, Quaternion.Euler(0f,  28f, 0f));
-            CreateBox("Path_ToLab",         root.transform, new Vector3( 3.15f, 0.024f, 0.20f), new Vector3(1.45f, 0.024f, 3.20f), stoneLight, false, Quaternion.Euler(0f,  90f, 0f));
-            CreateBox("Path_ToPortal",      root.transform, new Vector3( 3.45f, 0.024f,-3.10f), new Vector3(1.55f, 0.024f, 5.95f), stoneLight, false, Quaternion.Euler(0f, -45f, 0f));
-            CreateBox("Path_EntrySand",     root.transform, new Vector3(-2.05f, 0.028f,-4.25f), new Vector3(2.05f, 0.024f, 4.95f), sandPath,   false, Quaternion.Euler(0f,  32f, 0f));
+            Material sandTrim = GetMat("SandTrim", "#DDA95B", 0.06f);
+            CreateCylinder("CentralPlaza_Outer", root.transform, new Vector3(0f, 0.012f, 0.25f), new Vector3(7.65f, 0.022f, 7.65f), sandTrim, false);
+            CreateCylinder("CentralPlaza_Trim",  root.transform, new Vector3(0f, 0.018f, 0.25f), new Vector3(7.20f, 0.024f, 7.20f), stoneMid, false);
+            CreateCylinder("CentralPlaza_Disk",  root.transform, new Vector3(0f, 0.028f, 0.25f), new Vector3(6.75f, 0.024f, 6.75f), stoneLight, false);
+            CreateCylinder("CentralPlaza_Inlay", root.transform, new Vector3(0f, 0.034f, 0.25f), new Vector3(4.65f, 0.020f, 4.65f), stoneMid, false);
+            CreateBox("Path_ToObservatory", root.transform, new Vector3(-2.15f, 0.024f, 1.95f), new Vector3(1.65f, 0.024f, 3.65f), stoneLight, false, Quaternion.Euler(0f, -45f, 0f));
+            CreateBox("Path_ToWorkshop",    root.transform, new Vector3( 1.35f, 0.024f, 2.55f), new Vector3(1.65f, 0.024f, 3.65f), stoneLight, false, Quaternion.Euler(0f,  28f, 0f));
+            CreateBox("Path_ToLab",         root.transform, new Vector3( 3.15f, 0.024f, 0.20f), new Vector3(1.55f, 0.024f, 3.25f), stoneLight, false, Quaternion.Euler(0f,  90f, 0f));
+            CreateBox("Path_ToPortal",      root.transform, new Vector3( 3.45f, 0.024f,-3.10f), new Vector3(1.65f, 0.024f, 5.95f), stoneLight, false, Quaternion.Euler(0f, -45f, 0f));
+            CreateBox("Path_EntrySand",     root.transform, new Vector3(-2.05f, 0.028f,-4.25f), new Vector3(2.15f, 0.024f, 4.95f), sandPath,   false, Quaternion.Euler(0f,  32f, 0f));
+            BuildCobblestoneTrail(root.transform, new Vector3(-1.35f, 0f, -2.95f), new Vector3(-3.35f, 0f, -5.65f), 5, stoneLight, stoneMid);
         }
 
         private static void BuildAtomFountain(Transform parent, Vector3 pos, Mesh torusMesh, Material stoneLight, Material stoneMid, Material waterCyan, Material silverMat, Material atomRed)

@@ -10,9 +10,9 @@
 | **03** | Sistema de mundo e islas | `[x]` | Islas flotantes facetadas (`PlazaDeLaCiencia`, `AldeaBrisa`), nubes, límites poligonales y portales |
 | **04** | Interacciones y diálogos | `[x]` | `IInteractable`, carteles `[A]` auto-escalados, diálogos World-Space y portales |
 | **05** | Sistema de Agentes | `[x]` | **Nimbo** rescatable, persistente, Menú de Agentes (`X`) y Escaneo (`Gatillo Der.`) |
-| **06** | Motor de desafíos STEAM | `[x]` | `CrystalClassificationChallenge` + `WorldSpaceCrystalChallengePanel` + `SteamTerminalInteractable` |
+| **06** | Motor de desafíos STEAM | `[~]` | Evaluador + terminal listos; evolucionando a **Minijuegos 3D estilo *Mario Party*** de recolección de datos/herramientas (`PER-029`–`PER-032`) |
 | **07** | Progresión RPG | `[x]` | `SaveSystem` JSON + `.bak`, `ActOneQuestEvaluator`, Inventario (`Y`) y recompensas idempotentes |
-| **08** | Vertical Slice (`v0.1`) | `[~]` | Ciclo completo construido (`AldeaBrisa` → interiores → Nimbo → Terminal → `PlazaDeLaCiencia`); falta QA en visor |
+| **08** | Vertical Slice (`v0.1`) | `[~]` | Ciclo completo con cámara cercana, Mito `1.5x`, suelos/interiores detallados + integración del primer minijuego *Mario Party* |
 | **09** | Optimización y validación | `[ ]` | Perfilado CPU/GPU a 72 FPS en Quest 2 / 90 FPS en Quest 3 + prueba de escala *Moss VR* |
 | **10** | Producción de contenido | `[ ]` | 8 Agentes (24 evoluciones), 8 regiones, campaña completa de 3 Actos |
 | **11** | Alpha, Beta y publicación | `[ ]` | QA integral, pulido final y distribución en Meta Horizon / PC VR |

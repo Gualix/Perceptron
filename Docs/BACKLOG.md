@@ -31,5 +31,12 @@
 - [x] **PER-024 · Agents** — Implementar habilidad contextual de **Nimbo** con `Gatillo Derecho` (escaneo de datos/cristales en el diorama)
 - [x] **PER-025 · World** — Crear 2 interiores visitables en `AldeaBrisa` (Casa de Mito + Laboratorio de Dra. Luma)
 - [x] **PER-026 · World** — Construir ventana `Perceptron — Island Builder` sobre `IslandConfigSO`
-- [ ] **PER-027 · XR** — Probar y calibrar escala aparente tipo *Moss VR* (`1.5–3.0 m`) vs escala actual en Meta Quest 2
+- [x] **PER-027 · XR** — Ajustar cámara por defecto más cercana (`15.5 m` islas / `~10.2 m` interiores), escala `1.5x` de Mito (`1.725 m`) y detallado artístico de suelos e interiores
 - [ ] **PER-028 · QA** — Perfilado de rendimiento (72 FPS estables en Quest 2) y prueba completa de 15–20 min de `v0.1`
+
+## Bloque Minijuegos STEAM Dinámicos — Estilo *Mario Party* (`PER-029` – `PER-032`)
+
+- [ ] **PER-029 · STEAM-Minigame** — Crear motor base `SteamMinigameSession` (`_Core`) + `DioramaMinigameArena` (`_Gameplay`) con tarjeta de reglas rápida, cuenta `3-2-1-¡YA!`, cronómetro amable y marcador en vivo
+- [ ] **PER-030 · STEAM-Minigame** — Implementar minijuego 3D de **Nimbo** (*Cosecha de Cristales Limpios*): Mito recolecta cristales naranjas en movimiento esquivando pulsos de ruido en la arena para alimentar la terminal de `AldeaBrisa`
+- [ ] **PER-031 · STEAM-Minigame** — Implementar minijuego de herramientas en `PlazaDeLaCiencia` (recolectar bobinas/engranajes de calibración en el Taller antes de activar la ruta al *Bosque de Datos*)
+- [ ] **PER-032 · Polish** — Feedback visual, háptico en mandos Touch y partículas low-poly al recolectar muestras válidas vs. ruido en minijuegos STEAM

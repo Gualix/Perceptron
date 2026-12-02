@@ -16,14 +16,14 @@ namespace Perceptron.XR
         public const float AssumedEyeHeightMeters = 1.55f;
 
         [Header("Diorama Framing")]
-        [SerializeField] private Vector3 focusPoint = new Vector3(0f, -2.35f, 0f);
-        [SerializeField, Range(MinPitchDegrees, MaxPitchDegrees)] private float pitchDegrees = 35f;
+        [SerializeField] private Vector3 focusPoint = new Vector3(0f, -0.85f, 0f);
+        [SerializeField, Range(MinPitchDegrees, MaxPitchDegrees)] private float pitchDegrees = 37f;
         [SerializeField] private float yawDegrees = 0f;
-        [SerializeField, Range(2.0f, 32.0f)] private float defaultDistanceMeters = 26.5f;
+        [SerializeField, Range(2.0f, 32.0f)] private float defaultDistanceMeters = 15.5f;
 
         [Header("Zoom Limits")]
-        [SerializeField, Range(2.0f, 24.0f)] private float minZoomDistanceMeters = 10.5f;
-        [SerializeField, Range(4.0f, 32.0f)] private float maxZoomDistanceMeters = 30.0f;
+        [SerializeField, Range(2.0f, 24.0f)] private float minZoomDistanceMeters = 6.5f;
+        [SerializeField, Range(4.0f, 32.0f)] private float maxZoomDistanceMeters = 28.0f;
 
         [Header("Sky / Backdrop")]
         [SerializeField] private bool useSolidBackdrop;

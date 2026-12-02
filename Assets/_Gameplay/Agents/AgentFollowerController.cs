@@ -13,9 +13,9 @@ namespace Perceptron.Gameplay.Agents
     {
         [SerializeField] private AgentId agentId = AgentId.Nimbo;
         [SerializeField] private Transform followTarget;
-        [SerializeField] private float followDistance = 1.25f;
-        [SerializeField] private float hoverHeight = 0.85f;
-        [SerializeField] private float followSpeed = 5.5f;
+        [SerializeField] private float followDistance = 1.65f;
+        [SerializeField] private float hoverHeight = 1.22f;
+        [SerializeField] private float followSpeed = 5.8f;
 
         private PerceptronGameSession _session;
         private Renderer[] _renderers;

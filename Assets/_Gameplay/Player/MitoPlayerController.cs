@@ -23,8 +23,8 @@ namespace Perceptron.Gameplay.Player
     [DisallowMultipleComponent]
     public sealed class MitoPlayerController : MonoBehaviour
     {
-        private const float CapsuleBottomOffset = 0.25f;
-        private const float CapsuleTopOffset = 1.15f;
+        private const float CapsuleBottomOffset = 0.34f;
+        private const float CapsuleTopOffset = 1.68f;
         private const float CollisionSkinWidth = 0.03f;
 
         [Header("Scene References")]
@@ -35,8 +35,8 @@ namespace Perceptron.Gameplay.Player
         [SerializeField] private Animator mitoAnimator;
 
         [Header("Movement & Diorama Tuning")]
-        [SerializeField] private float moveSpeedMetersPerSec = 3.4f;
-        [SerializeField] private float collisionRadius = 0.34f;
+        [SerializeField] private float moveSpeedMetersPerSec = 4.3f;
+        [SerializeField] private float collisionRadius = 0.42f;
         [SerializeField] private float zoomSpeedMetersPerSec = 10.0f;
 
         private readonly List<IInteractable> _interactables = new List<IInteractable>(24);

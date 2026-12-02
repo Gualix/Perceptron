@@ -28,6 +28,10 @@
 * **Decisión:** `Persistent_Core.unity` nunca ocupa `Build Index 0`; se carga automáticamente de forma aditiva mediante `PersistentCoreBootstrap`. Para `v0.1`, `AldeaBrisa.unity` ocupa `Build Index 0` para iniciar directamente en el Acto I (*The First Signal*).
 * **Motivo:** Garantiza que Android/Quest 2 arranque siempre directamente dentro de la isla inicial de Mito con iluminación, skybox y diorama activos.
 
-## ADR-008 · UI World-Space por Foco (`Stick Izq. + A / B`) e Interiores Aditivos
-* **Decisión:** Todos los paneles World-Space (Desafío STEAM de Cristales, Menú de Agentes `X`, Inventario `Y` y Diálogos) se operan por foco con `Stick Izquierdo + A / B`, sin puntero láser obligatorio. Los interiores (`Interior_CasaMito`, `Interior_LabLuma`) son escenas independientes cargadas aditivamente con `useSolidBackdrop = true` y retorno exacto por `SpawnPointMarker`.
-* **Motivo:** Paridad 100% entre Meta Quest Touch y teclado de escritorio, cero fatiga de brazo en sesiones de 20 minutos y arquitectura escalable para futuros edificios.
+## ADR-008 · UI World-Space por Foco (`Stick Izq. + A / B`), Cámara Cercana, Escala `1.5x` e Interiores Aditivos
+* **Decisión:** Paneles World-Space operados por foco con `Stick Izquierdo + A / B` sin láser obligatorio. Cámara diorama más cercana por defecto (`15.5–16.8 m` en islas, `10.2–10.8 m` en interiores) con Mito escalado `1.5x` (`1.725 m`) e interiores independientes (`Interior_CasaMito`, `Interior_LabLuma`) ricamente amueblados.
+* **Motivo:** Presencia inmediata tipo maqueta viva en Meta Quest 2, lectura clara de detalles y cero fatiga de brazo.
+
+## ADR-009 · Desafíos STEAM como Minijuegos Dinámicos 3D (Referencia: *Mario Party*)
+* **Decisión:** Evolucionar los desafíos STEAM hacia **minijuegos cortos y dinámicos en el diorama (30–60 s, estilo *Mario Party*)** donde Mito y su Agente recolectan activamente los datos válidos, piezas o herramientas en movimiento (esquivando ruido/obstáculos) antes de ejecutar y validar la solución en la terminal.
+* **Motivo:** Convierte cada concepto científico en acción física divertida, memorable y rejugable en tercera persona sin perder el rigor educativo ni el confort VR 6DoF.

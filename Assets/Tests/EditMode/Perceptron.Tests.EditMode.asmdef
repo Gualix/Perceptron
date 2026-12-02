@@ -1,0 +1,30 @@
+{
+    "name": "Perceptron.Tests.EditMode",
+    "rootNamespace": "Perceptron.Tests.EditMode",
+    "references": [
+        "Perceptron.Core",
+        "Perceptron.Data",
+        "Perceptron.XR",
+        "Perceptron.Gameplay",
+        "Perceptron.Editor",
+        "Oculus.VR",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

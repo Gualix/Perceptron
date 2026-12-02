@@ -1,0 +1,2 @@
+NUBES LOW POLY - 6 modelos OBJ
+Importa toda esta carpeta a Assets en Unity. Si la textura no se asigna automaticamente, crea un material URP/Lit o Standard y coloca Cloud_Albedo.png en Base Map o Albedo. Metallic 0, Smoothness 0.1. Aplica el material a los modelos. Normales facetadas: en el importador selecciona Normals: Import, si esta disponible. Eje Y vertical, pivote centrado en la base. Escala ajustable. Cada nube esta compuesta por volumenes poligonales superpuestos; no es una malla fusionada para impresion 3D. No probado en Unity ni en Quest.

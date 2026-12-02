@@ -1,0 +1,8 @@
+﻿<Solution>
+  <Project Path="Perceptron.Data.csproj" />
+  <Project Path="Perceptron.Gameplay.csproj" />
+  <Project Path="Perceptron.XR.csproj" />
+  <Project Path="Perceptron.Core.csproj" />
+  <Project Path="Perceptron.Tests.EditMode.csproj" />
+  <Project Path="Perceptron.Editor.csproj" />
+</Solution>

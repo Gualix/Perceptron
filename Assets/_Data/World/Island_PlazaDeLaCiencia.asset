@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d215e0a04969d9b4db8868ad265364d0, type: 3}
+  m_Name: Island_PlazaDeLaCiencia
+  m_EditorClassIdentifier: Perceptron.Data::Perceptron.Data.World.IslandConfigSO
+  islandId: plaza_de_la_ciencia
+  displayNameSpanish: PLAZA DE LA CIENCIA
+  sceneName: PlazaDeLaCiencia
+  sizePreset: 2
+  biome: 1
+  cliffDepthMeters: 10.65
+  islandRadiusMeters: 9.45
+  connectNorth: 0
+  connectSouth: 1
+  connectEast: 0
+  connectWest: 0
+  restorationFlagId: island_restored_plaza

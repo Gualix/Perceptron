@@ -1,0 +1,19 @@
+{
+    "name": "Perceptron.XR",
+    "rootNamespace": "Perceptron.XR",
+    "references": [
+        "Perceptron.Core",
+        "Unity.InputSystem",
+        "Oculus.VR",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

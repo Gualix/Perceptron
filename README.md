@@ -47,7 +47,10 @@ Perceptron/
 | Mover a Mito (8 dir.) | Stick Izquierdo | `WASD` / Flechas |
 | Rotar isla (`±90°`) | Stick Derecho Izq / Der | `Q` / `E` |
 | Zoom suave diorama | Stick Derecho Arriba / Abajo | `+/PageUp` / `-/PageDown` |
-| Interactuar / Confirmar | Botón `A` / Gatillo Der. | `Enter` / `Espacio` / Clic Izq. |
+| Interactuar / Confirmar | Botón `A` | `Enter` / `Espacio` |
 | Cancelar / Cerrar | Botón `B` | `Esc` / `Backspace` |
-| Recentrar cámara y zoom | Botón `X` / Clic Stick Der. | `R` |
-| Menú / Pausa | Botón Menú (Izq.) / `Y` | `M` / `Tab` |
+| Menú de Agentes | Botón `X` | `X` |
+| Inventario | Botón `Y` | `Y` / `I` |
+| Habilidad de Agente | Gatillo Derecho | `F` |
+| Recentrar cámara y zoom | Clic Stick Derecho | `R` |
+| Pausa / Guardar | Botón Menú (Izq.) | `M` / `Tab` |

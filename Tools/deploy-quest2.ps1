@@ -1,4 +1,4 @@
-param(
+﻿param(
     [switch]$DetectOnly,
     [switch]$BuildOnly,
     [switch]$SkipBuild,
@@ -18,9 +18,12 @@ Write-Host "=== PERCEPTRON :: Meta Quest 2 Automation ==="
 Write-Host "Unity 6000.3.29f1 | Package: $PackageId"
 
 function Get-QuestDevice {
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     $lines = & $AdbExe devices -l 2>&1
+    $ErrorActionPreference = $prev
     foreach ($line in $lines) {
-        if ($line -match "^(\S+)\s+device\b") {
+        if ("$line" -match "^(\S+)\s+device\b") {
             return $Matches[1]
         }
     }

@@ -2,11 +2,41 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Android;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
 namespace Perceptron.Editor
 {
+    /// <summary>
+    /// Resolves duplicate libopenxr_loader.so conflict between Unity OpenXR 1.16.1 and Meta XR SDK 209.0.0 in Gradle.
+    /// </summary>
+    public sealed class OpenXrGradleFixPostProcessor : IPostGenerateGradleAndroidProject
+    {
+        public int callbackOrder => 999;
+
+        public void OnPostGenerateGradleAndroidProject(string unityLibraryPath)
+        {
+            DirectoryInfo parent = Directory.GetParent(unityLibraryPath);
+            if (parent == null) return;
+            string launcherGradle = Path.Combine(parent.FullName, "launcher", "build.gradle");
+            if (!File.Exists(launcherGradle)) return;
+
+            string content = File.ReadAllText(launcherGradle);
+            if (content.Contains("libopenxr_loader.so")) return;
+
+            const string anchor = "useLegacyPackaging true";
+            if (content.Contains(anchor))
+            {
+                content = content.Replace(
+                    anchor,
+                    anchor + "\n            pickFirsts += ['lib/arm64-v8a/libopenxr_loader.so']");
+                File.WriteAllText(launcherGradle, content);
+                Debug.Log("[Perceptron] Applied Gradle pickFirst for lib/arm64-v8a/libopenxr_loader.so.");
+            }
+        }
+    }
+
     public static class PerceptronQuestBuildDeploy
     {
         private const string DefaultApkRelativePath = "Builds/Perceptron.apk";
